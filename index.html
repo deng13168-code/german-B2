@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零基础直达B2 · 任务指挥中心</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --card: #334155;
+    --primary: #3b82f6; --accent: #f59e0b; --success: #10b981;
+    --error: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif; }
+  body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  
+  /* 顶部状态栏 */
+  .header { background: #0b1120; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; z-index: 10;}
+  .header-left { display: flex; align-items: center; gap: 15px; }
+  .header h1 { font-size: 1.1rem; color: var(--accent); }
+  .streak-badge { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+  
+  /* 顶部控制区 */
+  .tools { display: flex; gap: 10px; align-items: center; }
+  .tool-btn { background: var(--panel); border: 1px solid #334155; color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: 0.2s;}
+  .tool-btn:hover { background: var(--card); }
+  .tool-btn.active { background: var(--primary); border-color: var(--primary); color: white;}
+  .api-status { font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; background: #334155; cursor: pointer; }
+  .api-status.ok { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+
+  /* 主体 */
+  .main-container { display: flex; flex: 1; overflow: hidden; }
+
+  /* 左侧任务板 */
+  .task-board { width: 320px; background: var(--panel); border-right: 1px solid #1e293b; padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+  .task-card { background: #0b1120; padding: 15px; border-radius: 10px; border: 1px solid #334155; border-left: 4px solid var(--primary); }
+  .task-card h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--accent); display: flex; justify-content: space-between;}
+  .task-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+
+  /* 中间工作区 */
+  .workspace { flex: 1; overflow-y: auto; padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+  .focus-card { background: var(--panel); border-radius: 12px; padding: 25px; border: 1px solid #334155; }
+  .focus-card h2 { color: var(--text); font-size: 1.3rem; margin-bottom: 15px; }
+  .focus-card h3 { color: var(--accent); font-size: 1rem; margin: 15px 0 10px; }
+
+  .vocab-item { display: flex; justify-content: space-between; align-items: center; background: #0b1120; padding: 12px; border-radius: 8px; margin-bottom: 8px; }
+  .action-btn { background: var(--card); border: none; color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+  .action-btn:hover { background: #475569; }
+  .action-btn.recording { background: var(--error); animation: pulse 1.5s infinite; }
+  
+  .options { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .opt-btn { flex: 1; min-width: 80px; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: transparent; color: white; font-weight: bold; cursor: pointer; }
+  .opt-btn.correct { background: rgba(16,185,129,0.2); border-color: var(--success); color: var(--success); }
+  .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--error); color: var(--error); }
+  .feedback { margin-top: 15px; padding: 12px; border-radius: 8px; display: none; font-size: 0.9rem; line-height: 1.5;}
+  .fb-success { background: rgba(16,185,129,0.1); border-left: 4px solid var(--success); }
+  .fb-error { background: rgba(239,68,68,0.1); border-left: 4px solid var(--error); }
+
+  .btn-main { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 20px; }
+  .btn-main:hover { opacity: 0.9; }
+
+  /* 右侧 AI */
+  .ai-area { width: 350px; background: #0b1120; border-left: 1px solid #1e293b; display: flex; flex-direction: column; }
+  .ai-header { padding: 15px; border-bottom: 1px solid #1e293b; font-weight: bold; color: var(--primary); }
+  .chat-box { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; line-height: 1.5; max-width: 90%; word-wrap: break-word;}
+  .msg.user { align-self: flex-end; background: var(--primary); color: white; }
+  .msg.ai { align-self: flex-start; background: var(--card); }
+  .msg.sys { align-self: center; color: var(--muted); font-size: 0.8rem; }
+  
+  .ai-input-area { padding: 15px; border-top: 1px solid #1e293b; display: flex; gap: 8px; }
+  .ai-input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: var(--panel); color: white; outline: none; }
+  .ai-send { padding: 10px 15px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; }
+
+  /* 手机端适配 */
+  @media (max-width: 768px) {
+    .main-container { flex-direction: column; }
+    .task-board { width: 100%; height: auto; max-height: 250px; border-right: none; border-bottom: 1px solid #1e293b; }
+    .workspace { flex: 1; }
+    .ai-area { width: 100%; height: 350px; border-left: none; border-top: 1px solid #1e293b; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>🇩🇪 任务指挥中心</h1>
+    <div class="streak-badge" id="streakDisplay">🔥 0 天</div>
+  </div>
+  
+  <div class="tools">
+    <button class="tool-btn" id="pomoBtn" onclick="togglePomodoro()">🍅 45分钟专注</button>
+    <button class="tool-btn" id="dayCounter" style="background:var(--card); color:white; cursor:default;">准备就绪</button>
+    <div class="api-status" id="apiStatus" onclick="promptKey()">未连接 AI</div>
+  </div>
+</div>
+
+<div class="main-container">
+  <!-- 左侧任务板 -->
+  <div class="task-board" id="taskBoard">
+    <div style="text-align:center; color:var(--muted); margin-top:20px;">
+      点击下方按钮开启你的第 1 天。
+    </div>
+    <button class="btn-main" id="startDayBtn" onclick="startNextDay()">开启第 1 天学习</button>
+  </div>
+
+  <!-- 中间工作区 -->
+  <div class="workspace" id="workspace">
+    <div class="focus-card">
+      <h2>欢迎来到你的专属备考舱</h2>
+      <p style="color:var(--muted); line-height:1.6;">每天 8 小时的全职学习，贵在坚持。<br><br>
+      系统已经为你配置了防疲劳的 <strong>番茄专注计时</strong>，以及每日打卡系统。每次学完记得点击“完成今日打卡”。</p>
+    </div>
+  </div>
+
+  <!-- 右侧 AI -->
+  <div class="ai-area">
+    <div class="ai-header">🤖 今日拓展与答疑</div>
+    <div class="chat-box" id="chatBox">
+      <div class="msg ai">我是你的德语外教，我已经准备好按照 B2 的标准训练你了。遇到不懂的语法或想练口语，随时在这里发送。如果你还没有连接 AI，请点右上角。</div>
+    </div>
+    <div class="ai-input-area">
+      <input type="text" class="ai-input" id="aiInput" placeholder="问问题 / 发德语..." onkeypress="handleAIEnter(event)">
+      <button class="ai-send" onclick="sendAIMessage()">发送</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === 1. 打卡逻辑 ===
+let streak = parseInt(localStorage.getItem("streak") || "0");
+let lastActiveDate = localStorage.getItem("lastActiveDate") || "";
+const todayStr = new Date().toDateString();
+
+function updateStreakDisplay() {
+  document.getElementById("streakDisplay").textContent = `🔥 ${streak} 天连续打卡`;
+}
+
+function checkIn() {
+  if (lastActiveDate === todayStr) {
+    alert("今天已经打过卡啦，继续加油！");
+    return;
+  }
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  
+  if (lastActiveDate === yesterday.toDateString()) {
+    streak++;
+  } else {
+    streak = 1;
+  }
+  localStorage.setItem("streak", streak);
+  localStorage.setItem("lastActiveDate", todayStr);
+  updateStreakDisplay();
+  alert(`打卡成功！你已连续学习 ${streak} 天。`);
+}
+
+// === 2. 番茄专注计时器 ===
+let pomoTimer = null;
+let timeLeft = 45 * 60;
+let isPomoRunning = false;
+
+function togglePomodoro() {
+  const btn = document.getElementById("pomoBtn");
+  if (isPomoRunning) {
+    clearInterval(pomoTimer);
+    isPomoRunning = false;
+    btn.classList.remove("active");
+    btn.textContent = "🍅 45分钟专注";
+    timeLeft = 45 * 60;
+  } else {
+    isPomoRunning = true;
+    btn.classList.add("active");
+    btn.textContent = "🍅 专注中: 45:00";
+    
+    pomoTimer = setInterval(() => {
+      timeLeft--;
+      let m = Math.floor(timeLeft / 60);
+      let s = timeLeft % 60;
+      btn.textContent = `🍅 专注中: ${m}:${s < 10 ? '0'+s : s}`;
+      
+      if (timeLeft <= 0) {
+        clearInterval(pomoTimer);
+        isPomoRunning = false;
+        btn.classList.remove("active");
+        btn.textContent = "🍅 45分钟专注";
+        timeLeft = 45 * 60;
+        alert("45分钟高强度专注结束，去喝口水，休息10分钟！");
+      }
+    }, 1000);
+  }
+}
+
+// === 3. 核心课程数据 ===
+const dailyPlan = [
+  {
+    day: 1, level: "A1", lessonTitle: "Menschen A1 - L1 (问候与名字)",
+    morning: { vocab: ["Guten Tag", "Hallo", "Tschüss", "Wie geht's?"], focus: "发音重点：区分长元音和短元音。" },
+    grammar: { q: "___ heißt du?", opts: ["Wie", "Wo", "Was"], ans: "Wie", rule: "询问名字用固定句型：Wie heißt du?" },
+    input: "阅读教材 L1 课文：Hallo, ich bin Nicole. 理解自我介绍结构。",
+    output: "请在右侧向 AI 发送：'练习A1第1课。请用德语跟我打招呼并询问我的名字，我们进行5轮对话。'"
+  },
+  {
+    day: 2, level: "A1", lessonTitle: "Menschen A1 - L2 (职业)",
+    morning: { vocab: ["der Beruf", "die Lehrerin", "der Arzt", "arbeiten"], focus: "发音重点：字母组合 ch 的发音。" },
+    grammar: { q: "Ich ___ Lehrer von Beruf.", opts: ["bin", "bist", "ist"], ans: "bin", rule: "第一人称单数 sein 的变位是 bin。" },
+    input: "阅读 L2 句型：Was bist du von Beruf? 理解 W-疑问句结构。",
+    output: "请在右侧向 AI 发送：'练习A1职业话题。请用德语问我职业并纠错。'"
+  }
+];
+
+let currentDayIndex = -1;
+let apiKey = localStorage.getItem("ds_key") || "";
+
+function updateApiStatus() {
+  const el = document.getElementById("apiStatus");
+  el.textContent = apiKey ? "AI 已连接 🟢" : "点击连接 AI 🔴";
+  if(apiKey) el.classList.add("ok");
+}
+function promptKey() {
+  const key = prompt("请粘贴你的 DeepSeek API Key:", apiKey);
+  if (key !== null) { apiKey = key.trim(); localStorage.setItem("ds_key", apiKey); updateApiStatus(); }
+}
+updateApiStatus();
+
+function startNextDay() {
+  currentDayIndex++;
+  if (currentDayIndex >= dailyPlan.length) {
+    alert("当前排期已结束，请添加新计划。");
+    return;
+  }
+  const plan = dailyPlan[currentDayIndex];
+  document.getElementById("dayCounter").textContent = `第 ${plan.day} 天`;
+  renderTaskBoard(plan);
+  renderWorkspace(plan);
+  document.getElementById("startDayBtn").textContent = `开启第 ${plan.day + 1} 天学习`;
+}
+
+function renderTaskBoard(plan) {
+  const board = document.getElementById("taskBoard");
+  board.innerHTML = `
+    <h3 style="color:var(--text); margin-bottom:10px;">今日重点 (${plan.level})</h3>
+    <div style="font-size:0.85rem; color:var(--accent); margin-bottom:15px; font-weight:bold;">${plan.lessonTitle}</div>
+    <div class="task-card"><h4>1. 晨间精读 (2h)</h4><p>词汇跟读与评测。</p></div>
+    <div class="task-card"><h4>2. 语法突破 (2h)</h4><p>测试与解析。</p></div>
+    <div class="task-card"><h4>3. 下午输入 (2h)</h4><p>课文精析。</p></div>
+    <div class="task-card"><h4>4. 晚间输出 (2h)</h4><p>AI 实战。</p></div>
+    <button class="btn-main" style="background:var(--success); margin-top:20px;" onclick="checkIn()">完成今日打卡 ✅</button>
+  `;
+  board.appendChild(document.getElementById("startDayBtn"));
+}
+
+function renderWorkspace(plan) {
+  const ws = document.getElementById("workspace");
+  let vocabHtml = plan.morning.vocab.map((word, i) => `
+    <div class="vocab-item">
+      <span style="font-weight:bold;">${word}</span>
+      <div style="display:flex; gap:8px;">
+        <button class="action-btn" onclick="speakDE('${word}')">🔊 听</button>
+        <button class="action-btn" id="mic-${i}" onclick="startRecord('${word}', 'mic-${i}')">🎤 跟读</button>
+      </div>
+    </div>
+  `).join("");
+
+  ws.innerHTML = `
+    <div class="focus-card">
+      <h2>🌅 晨间精读：发音与词汇</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:15px;">${plan.morning.focus}</p>
+      ${vocabHtml}
+      <div class="feedback" id="pronunciation-feedback"></div>
+    </div>
+    <div class="focus-card">
+      <h2>✍️ 语法突破：核心规则</h2>
+      <div style="background:#0b1120; padding:15px; border-radius:10px;">
+        <div style="font-size:1.1rem; font-weight:bold; margin-bottom:15px;">${plan.grammar.q}</div>
+        <div class="options">
+          ${plan.grammar.opts.map(opt => `<button class="opt-btn" onclick="checkGrammar('${opt}', this, '${plan.grammar.ans}', '${plan.grammar.rule}')">${opt}</button>`).join('')}
+        </div>
+        <div class="feedback" id="grammar-feedback"></div>
+      </div>
+    </div>
+    <div class="focus-card">
+      <h2>🎧 下午输入：课文精析</h2>
+      <p style="font-size:0.95rem; line-height:1.6;">${plan.input}</p>
+    </div>
+    <div class="focus-card">
+      <h2>🗣️ 晚间输出：实战演练</h2>
+      <div style="background:#0b1120; padding:15px; border-radius:10px; border-left:4px solid var(--accent);">
+        <p style="font-size:0.9rem; font-style:italic;">"${plan.output}"</p>
+        <button class="btn-main" style="margin-top:15px;" onclick="triggerAI('${plan.output.replace(/'/g, "\\'")}')">一键发送给 AI 教练</button>
+      </div>
+    </div>
+  `;
+}
+
+// 语音相关
+function speakDE(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE"; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith("de"));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function checkGrammar(selected, btn, correct, rule) {
+  const buttons = btn.parentElement.querySelectorAll('.opt-btn');
+  buttons.forEach(b => b.disabled = true);
+  const fb = document.getElementById("grammar-feedback");
+  fb.style.display = "block";
+  if (selected === correct) {
+    btn.classList.add('correct'); fb.className = "feedback fb-success";
+    fb.innerHTML = `<strong>✅ 正确！</strong><br><span style="color:var(--accent);">💡 ${rule}</span>`;
+  } else {
+    btn.classList.add('wrong'); buttons.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    fb.className = "feedback fb-error"; fb.innerHTML = `<strong>❌ 错误，答案是 ${correct}。</strong><br><span style="color:var(--accent);">💡 ${rule}</span>`;
+  }
+}
+
+let recognition = null;
+let isRecording = false;
+function initRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("请使用 Chrome 浏览器。"); return null; }
+  const r = new SR(); r.lang = "de-DE"; r.interimResults = false; r.maxAlternatives = 1; return r;
+}
+function startRecord(targetText, btnId) {
+  const btn = document.getElementById(btnId); const fb = document.getElementById("pronunciation-feedback");
+  if (isRecording) return; if (!recognition) recognition = initRecognition(); if (!recognition) return;
+  isRecording = true; btn.classList.add("recording"); btn.textContent = "聆听中..."; fb.style.display = "none";
+  recognition.onresult = (event) => { handleSpeechResult(targetText, event.results[0][0].transcript); };
+  recognition.onerror = () => { isRecording = false; btn.classList.remove("recording"); btn.textContent = "🎤 跟读"; fb.style.display = "block"; fb.className = "feedback fb-error"; fb.textContent = "❌ 未听到声音。"; };
+  recognition.onend = () => { isRecording = false; btn.classList.remove("recording"); btn.textContent = "🎤 跟读"; };
+  try { recognition.start(); } catch(e) { recognition.stop(); setTimeout(()=>recognition.start(), 200); }
+}
+function handleSpeechResult(target, transcript) {
+  const fb = document.getElementById("pronunciation-feedback"); fb.style.display = "block";
+  const cleanT = target.toLowerCase().replace(/[.,!?]/g, ""); const cleanR = transcript.toLowerCase().replace(/[.,!?]/g, "");
+  if (cleanT === cleanR) { fb.className = "feedback fb-success"; fb.innerHTML = `🎉 <strong>发音准确！</strong>`; }
+  else {
+    let match = 0; cleanT.split("").forEach(c => { if(cleanR.includes(c)) match++; });
+    if (Math.round((match / cleanT.length) * 100) >= 60) { fb.className = "feedback fb-success"; fb.innerHTML = `👍 <strong>很接近！</strong> 你读：${transcript}`; }
+    else { fb.className = "feedback fb-error"; fb.innerHTML = `❌ <strong>不太对。</strong> 你读：${transcript}`; }
+  }
+}
+
+// AI 聊天
+const chatBox = document.getElementById("chatBox");
+const aiInput = document.getElementById("aiInput");
+let chatHistory = [{ role: "system", content: "你是一位专业的德语外教。请用中文交流，多提供德语例子，并根据用户级别互动纠错。" }];
+function handleAIEnter(e) { if (e.key === "Enter") sendAIMessage(); }
+function triggerAI(promptText) { aiInput.value = promptText; sendAIMessage(); }
+async function sendAIMessage() {
+  const text = aiInput.value.trim(); if (!text) return;
+  if (!apiKey) { alert("请先连接 AI！"); return; }
+  appendMsg(text, "user"); aiInput.value = ""; chatHistory.push({ role: "user", content: text }); appendMsg("思考中...", "sys");
+  try {
+    const response = await fetch("https://api.deepseek.com/chat/completions", {
+      method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+      body: JSON.stringify({ model: "deepseek-chat", messages: chatHistory })
+    });
+    if (!response.ok) throw new Error("网络错误");
+    const data = await response.json(); const aiReply = data.choices[0].message.content;
+    chatBox.removeChild(chatBox.lastChild); appendMsg(aiReply, "ai"); chatHistory.push({ role: "assistant", content: aiReply });
+  } catch (error) {
+    chatBox.removeChild(chatBox.lastChild); appendMsg("❌ 连接失败，检查网络或 API。", "sys");
+  }
+}
+function appendMsg(text, sender) {
+  const div = document.createElement("div"); div.className = `msg ${sender}`; div.innerHTML = text.replace(/\n/g, "<br>");
+  chatBox.appendChild(div); chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// 初始化
+window.onload = () => { updateStreakDisplay(); };
+</script>
+</body>
+</html>
