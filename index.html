@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>B2 冲刺舱</title>
+<title>直通 B2 · 备考指挥舱</title>
 <style>
-  /* 强制重置字体，干掉浏览器的奇怪字体 */
+  /* 基础重置与字体强制覆盖 */
   * { 
     box-sizing: border-box; margin: 0; padding: 0; 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; 
@@ -13,164 +13,204 @@
   }
   
   :root {
-    --bg: #0b0f19; --card: #151e2f; --primary: #3b82f6; 
-    --accent: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8;
-    --border: #1e293b;
+    --bg: #0b0f19; --panel: #151e2f; --card: #1e293b; 
+    --primary: #3b82f6; --accent: #10b981; --danger: #ef4444; 
+    --text: #f8fafc; --muted: #94a3b8; --border: #334155;
   }
 
   body { background-color: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-  /* 顶部状态 */
-  .top-bar { padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: #0b0f19; z-index: 10; }
+  /* 顶部状态栏 */
+  .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: #0b0f19; border-bottom: 1px solid var(--border); z-index: 10; flex-shrink: 0;}
   .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;}
   .logo span { color: var(--primary); }
-  .api-btn { background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+  .api-btn { background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;}
   .api-btn.ok { background: rgba(16,185,129,0.1); color: var(--accent); border-color: var(--accent); }
 
-  /* 主要内容区 */
-  .main-content { flex: 1; overflow-y: auto; padding: 15px 20px 80px 20px; }
+  /* 主体布局：默认单列（手机端） */
+  .layout-container { flex: 1; display: flex; overflow: hidden; }
   
+  /* 左侧：学习区 */
+  .study-area { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+  .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
+
+  /* 右侧：AI 区（手机端隐藏，通过底部导航切换） */
+  .ai-area { display: none; flex-direction: column; background: #0b0f19; border-left: 1px solid var(--border); width: 400px; flex-shrink: 0;}
+  .ai-area.active-mobile { display: flex; }
+
   /* 欢迎卡片 */
-  .hero-card { background: linear-gradient(135deg, #1e1b4b, #0b0f19); border: 1px solid #312e81; border-radius: 20px; padding: 25px; margin-bottom: 20px; }
-  .hero-card h2 { font-size: 1.4rem; margin-bottom: 8px; color: #e0e7ff;}
-  .hero-card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px;}
-  .btn-start { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 1.1rem; font-weight: bold; box-shadow: 0 4px 14px rgba(59,130,246,0.3); transition: 0.2s;}
-  .btn-start:active { transform: scale(0.98); }
+  .hero-card { background: linear-gradient(135deg, #1e1b4b, #0b0f19); border: 1px solid #312e81; border-radius: 20px; padding: 30px; margin-bottom: 20px; }
+  .hero-card h2 { font-size: 1.5rem; margin-bottom: 10px; color: #e0e7ff;}
+  .hero-card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;}
+  
+  .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 14px rgba(59,130,246,0.3);}
+  .btn-main:active { transform: scale(0.98); }
 
   /* 任务卡片 */
-  .task-section { display: none; }
-  .task-section.active { display: block; animation: fadeIn 0.3s; }
+  .task-view { display: none; }
+  .task-view.active { display: block; animation: fadeIn 0.3s; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
 
-  .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid var(--border); }
+  .card { background: var(--panel); border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid var(--border); }
   .card-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;}
-  .card-title span.tag { font-size: 0.7rem; background: rgba(59,130,246,0.2); color: var(--primary); padding: 4px 8px; border-radius: 6px; }
+  .card-title span.tag { font-size: 0.75rem; background: rgba(59,130,246,0.2); color: var(--primary); padding: 4px 10px; border-radius: 6px; }
 
   /* 词汇列表 */
-  .vocab-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .vocab-row:last-child { border-bottom: none; }
-  .vocab-word { font-weight: 600; font-size: 1.05rem; }
-  .vocab-actions { display: flex; gap: 8px; }
-  .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.05); color: var(--text); display: flex; justify-content: center; align-items: center; font-size: 1.1rem;}
-  .icon-btn:active { background: rgba(255,255,255,0.15); }
+  .vocab-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .vocab-row:last-child { border-bottom: none; padding-bottom: 0;}
+  .vocab-word { font-weight: 600; font-size: 1.1rem; }
+  .vocab-actions { display: flex; gap: 10px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--card); color: var(--text); display: flex; justify-content: center; align-items: center; font-size: 1.1rem; cursor: pointer;}
+  .icon-btn:active { background: #475569; }
 
   /* 语法测试 */
-  .q-text { font-size: 1.1rem; margin-bottom: 15px; }
+  .q-text { font-size: 1.15rem; margin-bottom: 15px; font-weight: 500;}
   .options { display: flex; gap: 10px; }
-  .opt-btn { flex: 1; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; font-weight: 600; transition: 0.2s;}
+  .opt-btn { flex: 1; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s;}
+  .opt-btn:hover { background: var(--card); }
   .opt-btn.correct { background: rgba(16,185,129,0.2); border-color: var(--accent); color: var(--accent); }
   .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--danger); color: var(--danger); }
-  .feedback { margin-top: 15px; font-size: 0.9rem; padding: 12px; border-radius: 8px; display: none; line-height: 1.4; background: rgba(255,255,255,0.05); }
+  .feedback { margin-top: 15px; font-size: 0.95rem; padding: 12px; border-radius: 8px; display: none; line-height: 1.5; background: var(--card); }
 
-  /* 底部导航栏 */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: #0b0f19; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; padding-bottom: env(safe-area-inset-bottom); z-index: 100;}
+  /* AI 聊天界面组件 */
+  .ai-header { padding: 15px 20px; border-bottom: 1px solid var(--border); font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-shrink: 0;}
+  .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+  .msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; }
+  .msg.ai { background: var(--panel); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .ai-input-area { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; background: #0b0f19; flex-shrink: 0;}
+  .ai-input { flex: 1; background: var(--panel); border: 1px solid var(--border); color: white; padding: 12px 16px; border-radius: 24px; outline: none; font-size: 0.95rem; }
+  .ai-input:focus { border-color: var(--primary); }
+  .btn-send { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 24px; font-weight: bold; cursor: pointer; }
+
+  /* 底部导航（仅手机显示） */
+  .bottom-nav { display: flex; height: 65px; background: #0b0f19; border-top: 1px solid var(--border); justify-content: space-around; align-items: center; padding-bottom: env(safe-area-inset-bottom); z-index: 100; flex-shrink: 0;}
   .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.75rem; gap: 4px; cursor: pointer; transition: 0.2s; }
   .nav-item.active { color: var(--primary); }
   .nav-icon { font-size: 1.4rem; }
 
-  /* AI 聊天界面 */
-  .ai-section { display: none; flex-direction: column; height: calc(100vh - 65px - 60px); }
-  .ai-section.active { display: flex; }
-  .chat-box { flex: 1; overflow-y: auto; padding: 10px 0; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; }
-  .msg.ai { background: var(--card); align-self: flex-start; border-bottom-left-radius: 4px; }
-  .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .ai-input-area { display: flex; gap: 10px; padding-top: 10px; background: var(--bg); }
-  .ai-input { flex: 1; background: var(--card); border: 1px solid var(--border); color: white; padding: 12px 16px; border-radius: 24px; outline: none; font-size: 1rem; }
-  .btn-send { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 24px; font-weight: bold; }
-
   /* 弹窗 */
   .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 999; }
   .modal.hidden { display: none; }
-  .modal-box { background: var(--card); padding: 25px; border-radius: 20px; width: 85%; max-width: 350px; text-align: center; }
-  .modal-box input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: white; margin-bottom: 15px; outline: none;}
-  .modal-box button { width: 100%; background: var(--primary); color: white; padding: 12px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem;}
+  .modal-box { background: var(--panel); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; border: 1px solid var(--border);}
+  .modal-box h3 { margin-bottom: 10px; color: var(--primary); }
+  .modal-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+  .modal-box input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: white; margin-bottom: 20px; outline: none; font-size: 1rem;}
+  .modal-box button { width: 100%; background: var(--primary); color: white; padding: 14px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;}
+
+  /* ========================================= */
+  /* 电脑端（桌面端）响应式适配 */
+  /* ========================================= */
+  @media (min-width: 768px) {
+    /* 隐藏底部导航 */
+    .bottom-nav { display: none; }
+    
+    /* 强制让 AI 侧边栏一直显示 */
+    .ai-area { display: flex !important; }
+    
+    /* 调整学习区边距 */
+    .study-area { padding: 30px; }
+    
+    /* 隐藏手机端的切换逻辑类 */
+    .ai-area.active-mobile { display: flex; }
+    
+    /* 电脑端下，欢迎页和任务页的调整 */
+    .hero-card { padding: 40px; }
+  }
 </style>
 </head>
 <body>
 
 <!-- 顶部 -->
 <div class="top-bar">
-  <div class="logo">🇩🇪 B2<span>冲刺舱</span></div>
+  <div class="logo">🇩🇪 直通 <span>B2 指挥舱</span></div>
   <button class="api-btn" id="apiBtn" onclick="openModal()">连接 AI</button>
 </div>
 
-<!-- 主内容区 -->
-<div class="main-content">
+<!-- 主体布局 -->
+<div class="layout-container">
   
-  <!-- 默认欢迎页 -->
-  <div id="welcome-view">
-    <div class="hero-card">
-      <h2>直通歌德 B2</h2>
-      <p>每天 8 小时，系统将根据教材为你规划完整的听说读写闭环。</p>
-      <button class="btn-start" onclick="startDay()">开启第 1 天学习</button>
+  <!-- 左侧：学习区 -->
+  <div class="study-area">
+    <div class="content-wrap">
+      
+      <!-- 默认欢迎页 -->
+      <div id="welcome-view">
+        <div class="hero-card">
+          <h2>直通歌德 B2</h2>
+          <p>每天 8 小时，系统将根据教材为你规划完整的听说读写闭环。请在右侧连接 AI 考官，随时为你批改作文和对话。</p>
+          <button class="btn-main" onclick="startDay()">开启第 1 天学习</button>
+        </div>
+      </div>
+
+      <!-- 每日任务页 -->
+      <div id="task-view" class="task-view">
+        <div class="card">
+          <div class="card-title">晨间精读：Menschen A1-L1 <span class="tag">目标 2 小时</span></div>
+          <div class="vocab-row">
+            <span class="vocab-word">Guten Tag <span style="font-size:0.8rem;color:var(--muted);font-weight:normal;">(你好)</span></span>
+            <div class="vocab-actions">
+              <button class="icon-btn" onclick="speakDE('Guten Tag')">🔊</button>
+              <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
+            </div>
+          </div>
+          <div class="vocab-row">
+            <span class="vocab-word">Wie geht's? <span style="font-size:0.8rem;color:var(--muted);font-weight:normal;">(你好吗？)</span></span>
+            <div class="vocab-actions">
+              <button class="icon-btn" onclick="speakDE('Wie geht\'s?')">🔊</button>
+              <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">语法突破：W-疑问句 <span class="tag">目标 2 小时</span></div>
+          <div class="q-text">___ heißt du? (你叫什么名字？)</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkAns('Wie', this, 'Wie')">Wie</button>
+            <button class="opt-btn" onclick="checkAns('Wo', this, 'Wie')">Wo</button>
+            <button class="opt-btn" onclick="checkAns('Was', this, 'Wie')">Was</button>
+          </div>
+          <div class="feedback" id="grammar-fb"></div>
+        </div>
+        
+        <button class="btn-main" style="background: var(--accent); margin-top: 10px; margin-bottom: 30px;" onclick="alert('打卡成功！今天的学习任务已完成。')">完成今日打卡 ✅</button>
+      </div>
+
     </div>
   </div>
 
-  <!-- 每日任务页 -->
-  <div id="task-view" class="task-section">
-    <div class="card">
-      <div class="card-title">晨间精读 <span class="tag">2 小时</span></div>
-      <div class="vocab-row">
-        <span class="vocab-word">Guten Tag</span>
-        <div class="vocab-actions">
-          <button class="icon-btn" onclick="speakDE('Guten Tag')">🔊</button>
-          <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
-        </div>
-      </div>
-      <div class="vocab-row">
-        <span class="vocab-word">Wie geht's?</span>
-        <div class="vocab-actions">
-          <button class="icon-btn" onclick="speakDE('Wie geht\'s?')">🔊</button>
-          <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">语法突破 <span class="tag">2 小时</span></div>
-      <div class="q-text">___ heißt du? (你叫什么名字？)</div>
-      <div class="options">
-        <button class="opt-btn" onclick="checkAns('Wie', this, 'Wie')">Wie</button>
-        <button class="opt-btn" onclick="checkAns('Wo', this, 'Wie')">Wo</button>
-        <button class="opt-btn" onclick="checkAns('Was', this, 'Wie')">Was</button>
-      </div>
-      <div class="feedback" id="grammar-fb"></div>
-    </div>
-    
-    <button class="btn-start" style="background: var(--accent); margin-top: 10px;" onclick="alert('打卡成功！')">完成今日打卡 ✅</button>
-  </div>
-
-  <!-- AI 聊天页 -->
-  <div id="ai-view" class="ai-section">
+  <!-- 右侧：AI 聊天 -->
+  <div class="ai-area" id="ai-area">
+    <div class="ai-header">🤖 AI 考官 (歌德 B2 标准)</div>
     <div class="chat-box" id="chatBox">
-      <div class="msg ai">你好！我是你的专属 B2 考官。在左侧做完练习，随时把德语发给我，我帮你纠正语法并打分。</div>
+      <div class="msg ai">你好！我是你的专属考官。你在左侧做语法题遇到不懂的，或者有写好的德语作文，随时发给我，我帮你纠正并打分。</div>
     </div>
     <div class="ai-input-area">
-      <input type="text" class="ai-input" id="aiInput" placeholder="输入德语或问题..." onkeypress="handleEnter(event)">
+      <input type="text" class="ai-input" id="aiInput" placeholder="发送德语或问题..." onkeypress="handleEnter(event)">
       <button class="btn-send" onclick="sendMsg()">发送</button>
     </div>
   </div>
 
 </div>
 
-<!-- 底部导航 -->
-<div class="bottom-nav">
-  <div class="nav-item active" onclick="switchTab('study')" id="nav-study">
+<!-- 底部导航（手机端专用） -->
+<div class="bottom-nav" id="mobile-nav">
+  <div class="nav-item active" onclick="switchMobileTab('study')" id="nav-study">
     <span class="nav-icon">📖</span>
     <span>今日计划</span>
   </div>
-  <div class="nav-item" onclick="switchTab('ai')" id="nav-ai">
+  <div class="nav-item" onclick="switchMobileTab('ai')" id="nav-ai">
     <span class="nav-icon">🤖</span>
     <span>AI 陪练</span>
   </div>
 </div>
 
-<!-- 弹窗 -->
+<!-- 连接 API 弹窗 -->
 <div class="modal hidden" id="apiModal">
   <div class="modal-box">
     <h3>🔗 连接 AI 大脑</h3>
-    <p style="font-size:0.8rem; color:var(--muted); margin:10px 0 20px;">请填入 DeepSeek 的 API Key</p>
+    <p>填入 DeepSeek 的 API Key 开启智能批改（仅保存在本地浏览器）</p>
     <input type="password" id="keyInput" placeholder="sk-...">
     <button onclick="saveKey()">保存并连接</button>
   </div>
@@ -180,7 +220,7 @@
   let apiKey = localStorage.getItem("ds_key") || "";
   let chatHistory = [{ role: "system", content: "你是一位专业的德语外教，专攻歌德B2考试。请用中文交流，多提供德语例子，纠正用户的拼写和语法错误。" }];
 
-  // UI 逻辑
+  // === API 连接逻辑 ===
   function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
   function saveKey() {
     const key = document.getElementById("keyInput").value.trim();
@@ -196,32 +236,35 @@
   }
   updateApiBtn();
 
+  // === 页面切换逻辑 ===
   function startDay() {
     document.getElementById("welcome-view").style.display = "none";
     document.getElementById("task-view").classList.add("active");
   }
 
-  function switchTab(tab) {
+  // 手机端专属的底部切换
+  function switchMobileTab(tab) {
+    // 如果是电脑端，忽略此函数，因为电脑端俩都显示
+    if(window.innerWidth >= 768) return; 
+
     document.getElementById("nav-study").classList.remove("active");
     document.getElementById("nav-ai").classList.remove("active");
-    document.getElementById("task-view").classList.remove("active");
-    document.getElementById("ai-view").classList.remove("active");
-    document.getElementById("welcome-view").style.display = "none";
+    
+    const studyArea = document.querySelector(".study-area");
+    const aiArea = document.getElementById("ai-area");
 
     if(tab === 'study') {
       document.getElementById("nav-study").classList.add("active");
-      if(document.getElementById("task-view").style.display === "block") {
-        document.getElementById("task-view").classList.add("active");
-      } else {
-        document.getElementById("welcome-view").style.display = "block";
-      }
+      studyArea.style.display = "flex";
+      aiArea.classList.remove("active-mobile");
     } else {
       document.getElementById("nav-ai").classList.add("active");
-      document.getElementById("ai-view").classList.add("active");
+      studyArea.style.display = "none";
+      aiArea.classList.add("active-mobile");
     }
   }
 
-  // 功能逻辑
+  // === 业务功能逻辑 ===
   function speakDE(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -235,20 +278,22 @@
     btns.forEach(b => b.disabled = true);
     const fb = document.getElementById("grammar-fb");
     fb.style.display = "block";
+    
     if(selected === correct) {
       btn.classList.add("correct");
-      fb.innerHTML = "✅ 正确！记住，问名字固定用 Wie。";
+      fb.innerHTML = "✅ 正确！问名字固定用 Wie。你可以把这句话发到右边问问 AI 还有没有别的介绍方式。";
       fb.style.color = "var(--accent)";
     } else {
       btn.classList.add("wrong");
       btns.forEach(b => { if(b.textContent === correct) b.classList.add("correct"); });
-      fb.innerHTML = "❌ 错误。正确答案是 Wie。";
+      fb.innerHTML = "❌ 错误。正确答案是 Wie。记住：Wie 询问方式/名字，Wo 询问地点。";
       fb.style.color = "var(--danger)";
     }
   }
 
-  // AI 逻辑
+  // === AI 聊天逻辑 ===
   function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+  
   async function sendMsg() {
     const input = document.getElementById("aiInput");
     const text = input.value.trim();
@@ -275,7 +320,7 @@
       chatHistory.push({ role: "assistant", content: reply });
     } catch (e) {
       document.getElementById(loadingId).remove();
-      appendMsg("网络错误，请检查 API Key。", "ai");
+      appendMsg("网络错误，请检查 API Key 或余额。", "ai");
     }
   }
 
@@ -288,6 +333,20 @@
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
   }
+  
+  // 电脑端调整大小的时候，重置一下显示状态，防止 Bug
+  window.addEventListener('resize', () => {
+    if(window.innerWidth >= 768) {
+      document.querySelector(".study-area").style.display = "flex";
+      document.getElementById("ai-area").classList.remove("active-mobile");
+      document.getElementById("nav-study").classList.add("active");
+      document.getElementById("nav-ai").classList.remove("active");
+    } else {
+      // 手机端，如果当前停留在 AI 页面，切回去
+      document.querySelector(".study-area").style.display = "flex";
+      document.getElementById("ai-area").classList.remove("active-mobile");
+    }
+  });
 </script>
 </body>
 </html>
