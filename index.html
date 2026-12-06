@@ -5,90 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>直通 B2 · 备考指挥舱</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; -webkit-tap-highlight-color: transparent; }
-  :root { --bg: #0b0f19; --panel: #151e2f; --card: #1e293b; --primary: #3b82f6; --accent: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+  /* 🚨 极其暴力的字体重置，防止手机浏览器强制替换手写体 */
+  html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video, button, input {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  body { background-color: var(--bg); color: var(--text); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  
+  :root { 
+    --bg: #09090b; --panel: #18181b; --card: #27272a; 
+    --primary: #3b82f6; --accent: #10b981; --danger: #ef4444; 
+    --text: #f8fafc; --muted: #a1a1aa; --border: #3f3f46; 
+  }
+
+  body { 
+    background-color: var(--bg); color: var(--text); 
+    height: 100vh; height: 100dvh; /* 适配手机端动态地址栏 */
+    display: flex; flex-direction: column; overflow: hidden; 
+  }
 
   /* 顶部状态栏 */
-  .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 10; flex-shrink: 0;}
-  .logo { font-size: 1.2rem; font-weight: 800; }
+  .top-bar { 
+    height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; 
+    background: var(--bg); border-bottom: 1px solid var(--border); z-index: 10; flex-shrink: 0;
+  }
+  .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px;}
   .logo span { color: var(--primary); }
-  .api-btn { background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;}
+  .api-btn { background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s;}
   .api-btn.ok { background: rgba(16,185,129,0.1); color: var(--accent); border-color: var(--accent); }
 
   /* 主布局 */
-  .layout-container { flex: 1; display: flex; overflow: hidden; position: relative; padding-bottom: 65px; /* 给底栏留出空间 */ }
+  .layout-container { flex: 1; display: flex; overflow: hidden; position: relative; }
   
-  /* 左侧：学习区 */
+  /* === 左侧：学习区 === */
   .study-area { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
   .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
 
-  /* 欢迎卡片 & 任务视图 */
-  .hero-card { background: linear-gradient(135deg, #1e1b4b, #0b0f19); border: 1px solid #312e81; border-radius: 20px; padding: 30px; margin-bottom: 20px; }
-  .hero-card h2 { font-size: 1.5rem; margin-bottom: 10px; color: #e0e7ff;}
-  .hero-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;}
-  .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s;}
-  .btn-main:active { transform: scale(0.98); }
+  .hero-card { background: linear-gradient(145deg, #1e1b4b, #09090b); border: 1px solid #3730a3; border-radius: 24px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+  .hero-card h2 { font-size: 1.6rem; margin-bottom: 12px; color: #e0e7ff;}
+  .hero-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;}
+  .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 14px rgba(59,130,246,0.3);}
+  .btn-main:active { transform: scale(0.97); }
   
   .task-view { display: none; }
-  .task-view.active { display: block; }
-  .card { background: var(--panel); border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid var(--border); }
-  .card-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;}
-  .card-title span.tag { font-size: 0.75rem; background: rgba(59,130,246,0.2); color: var(--primary); padding: 4px 10px; border-radius: 6px; }
+  .task-view.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .card { background: var(--panel); border-radius: 20px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;}
+  .card-title span.tag { font-size: 0.75rem; background: rgba(59,130,246,0.15); color: var(--primary); padding: 6px 12px; border-radius: 8px; font-weight: 600;}
   
   .vocab-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
   .vocab-row:last-child { border-bottom: none; padding-bottom: 0;}
   .vocab-word { font-weight: 600; font-size: 1.1rem; }
   .vocab-actions { display: flex; gap: 10px; }
-  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--card); color: var(--text); display: flex; justify-content: center; align-items: center; font-size: 1.1rem; cursor: pointer;}
+  .icon-btn { width: 42px; height: 42px; border-radius: 12px; border: none; background: var(--card); color: var(--text); display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer;}
   
-  .q-text { font-size: 1.15rem; margin-bottom: 15px; font-weight: 500;}
+  .q-text { font-size: 1.15rem; margin-bottom: 16px; font-weight: 600;}
   .options { display: flex; gap: 10px; }
-  .opt-btn { flex: 1; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; font-weight: 600; cursor: pointer; }
-  .opt-btn.correct { background: rgba(16,185,129,0.2); border-color: var(--accent); color: var(--accent); }
-  .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--danger); color: var(--danger); }
-  .feedback { margin-top: 15px; font-size: 0.95rem; padding: 12px; border-radius: 8px; display: none; line-height: 1.5; background: var(--card); }
+  .opt-btn { flex: 1; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s;}
+  .opt-btn.correct { background: rgba(16,185,129,0.15); border-color: var(--accent); color: var(--accent); }
+  .opt-btn.wrong { background: rgba(239,68,68,0.15); border-color: var(--danger); color: var(--danger); }
+  .feedback { margin-top: 16px; font-size: 0.9rem; padding: 14px; border-radius: 12px; display: none; line-height: 1.5; background: var(--card); }
 
-  /* 右侧：AI 聊天 */
-  .ai-area { display: none; flex-direction: column; background: var(--bg); border-left: 1px solid var(--border); width: 400px; flex-shrink: 0; }
-  .ai-header { padding: 15px 20px; border-bottom: 1px solid var(--border); font-weight: bold; color: var(--primary); flex-shrink: 0;}
-  .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-  .msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; }
+  /* === 右侧/手机端 AI 区 === */
+  .ai-area { display: none; flex-direction: column; background: var(--bg); border-left: 1px solid var(--border); flex-shrink: 0; width: 100%; height: 100%; }
+  .ai-header { padding: 15px 20px; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--primary); flex-shrink: 0; display: flex; align-items: center; gap: 8px;}
+  .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .msg { max-width: 85%; padding: 14px 18px; border-radius: 20px; font-size: 0.95rem; line-height: 1.6; }
   .msg.ai { background: var(--panel); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
   .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .ai-input-area { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; background: var(--bg); flex-shrink: 0;}
-  .ai-input { flex: 1; background: var(--panel); border: 1px solid var(--border); color: white; padding: 12px 16px; border-radius: 24px; outline: none; font-size: 1rem; }
-  .btn-send { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 24px; font-weight: bold; }
+  
+  /* 输入框区域：增加悬浮感和安全区 */
+  .ai-input-area { 
+    padding: 12px 20px; border-top: 1px solid var(--border); display: flex; gap: 12px; 
+    background: var(--bg); flex-shrink: 0; align-items: center;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom)); /* 适配底部横条 */
+  }
+  .ai-input { flex: 1; background: var(--panel); border: 1px solid var(--border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 1rem; transition: border-color 0.2s;}
+  .ai-input:focus { border-color: var(--primary); }
+  .btn-send { background: var(--primary); color: white; border: none; padding: 0 24px; height: 48px; border-radius: 24px; font-weight: 700; font-size: 1rem; cursor: pointer; flex-shrink: 0;}
 
-  /* 底部导航 (手机端) - 用 Fixed 钉死 */
+  /* === 底部导航 (手机端) === */
   .bottom-nav { 
     position: fixed; bottom: 0; left: 0; right: 0; 
-    height: 65px; 
-    padding-bottom: env(safe-area-inset-bottom); /* 适配全面屏底部横条 */
-    background: var(--bg); border-top: 1px solid var(--border); 
+    height: calc(65px + env(safe-area-inset-bottom)); 
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(9, 9, 11, 0.95); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); 
     display: flex; justify-content: space-around; align-items: center; 
     z-index: 100; 
   }
-  .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.75rem; gap: 4px; cursor: pointer; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.75rem; font-weight: 600; gap: 6px; cursor: pointer; transition: 0.2s;}
   .nav-item.active { color: var(--primary); }
-  .nav-icon { font-size: 1.4rem; }
+  .nav-icon { font-size: 1.5rem; }
 
   /* 弹窗 */
-  .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 999; }
+  .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 999; padding: 20px;}
   .modal.hidden { display: none; }
-  .modal-box { background: var(--panel); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; }
-  .modal-box input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: white; margin: 20px 0; outline: none;}
-  .modal-box button { width: 100%; background: var(--primary); color: white; padding: 14px; border: none; border-radius: 10px; font-weight: bold; }
+  .modal-box { background: var(--panel); padding: 30px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; border: 1px solid var(--border);}
+  .modal-box h3 { margin-bottom: 10px; font-size: 1.3rem; }
+  .modal-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;}
+  .modal-box input { width: 100%; padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); color: white; margin-bottom: 20px; outline: none; font-size: 1rem;}
+  .modal-box button { width: 100%; background: var(--primary); color: white; padding: 16px; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; }
 
   /* ========================================= */
   /* 电脑端适配 (大于768px) */
   /* ========================================= */
   @media (min-width: 768px) {
     .bottom-nav { display: none; } /* 隐藏手机底栏 */
-    .layout-container { padding-bottom: 0; } /* 电脑端不需要留底部空间 */
-    .ai-area { display: flex; } /* 强制显示右侧AI */
+    .ai-area { display: flex; width: 400px; height: auto; border-left: 1px solid var(--border); } /* 电脑端右侧固定宽度 */
     .study-area { display: flex !important; } /* 强制显示左侧 */
+    .layout-container { padding-bottom: 0; }
+    .ai-input-area { padding-bottom: 20px; } /* 电脑端不需要适配底部横条 */
   }
 </style>
 </head>
@@ -117,17 +148,17 @@
         <div class="card">
           <div class="card-title">晨间精读：Menschen A1-L1 <span class="tag">目标 2 小时</span></div>
           <div class="vocab-row">
-            <span class="vocab-word">Guten Tag <span style="font-size:0.8rem;color:var(--muted);font-weight:normal;">(你好)</span></span>
+            <span class="vocab-word">Guten Tag <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">(你好)</span></span>
             <div class="vocab-actions">
               <button class="icon-btn" onclick="speakDE('Guten Tag')">🔊</button>
-              <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
+              <button class="icon-btn" style="background: rgba(59,130,246,0.15); color: #60a5fa;">🎤</button>
             </div>
           </div>
           <div class="vocab-row">
-            <span class="vocab-word">Wie geht's? <span style="font-size:0.8rem;color:var(--muted);font-weight:normal;">(你好吗？)</span></span>
+            <span class="vocab-word">Wie geht's? <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">(你好吗？)</span></span>
             <div class="vocab-actions">
               <button class="icon-btn" onclick="speakDE('Wie geht\'s?')">🔊</button>
-              <button class="icon-btn" style="background: rgba(59,130,246,0.2); color: #60a5fa;">🎤</button>
+              <button class="icon-btn" style="background: rgba(59,130,246,0.15); color: #60a5fa;">🎤</button>
             </div>
           </div>
         </div>
@@ -149,7 +180,7 @@
 
   <!-- 右侧 AI 区 -->
   <div class="ai-area" id="ai-area">
-    <div class="ai-header">🤖 AI 考官 (歌德 B2 标准)</div>
+    <div class="ai-header" id="ai-header-title">🤖 AI 考官 (歌德 B2 标准)</div>
     <div class="chat-box" id="chatBox">
       <div class="msg ai">你好！遇到不懂的语法，或者有写好的德语作文，随时发给我，我帮你纠正并打分。</div>
     </div>
@@ -176,7 +207,7 @@
 <div class="modal hidden" id="apiModal">
   <div class="modal-box">
     <h3>🔗 连接 AI 大脑</h3>
-    <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">填入 DeepSeek 的 API Key 开启智能批改</p>
+    <p>填入 DeepSeek 的 API Key 开启智能批改，仅保存在本地。</p>
     <input type="password" id="keyInput" placeholder="sk-...">
     <button onclick="saveKey()">保存并连接</button>
   </div>
@@ -186,6 +217,7 @@
   let apiKey = localStorage.getItem("ds_key") || "";
   let chatHistory = [{ role: "system", content: "你是一位专业的德语外教，专攻歌德B2考试。请用中文交流，多提供德语例子，纠正用户的拼写和语法错误。" }];
 
+  // 弹窗控制
   function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
   function saveKey() {
     const key = document.getElementById("keyInput").value.trim();
@@ -197,11 +229,13 @@
   }
   updateApiBtn();
 
+  // 视图切换
   function startDay() {
     document.getElementById("welcome-view").style.display = "none";
     document.getElementById("task-view").classList.add("active");
   }
 
+  // 手机端核心切换逻辑（隐藏/显示 + 调整头部）
   function switchMobileTab(tab) {
     if(window.innerWidth >= 768) return; 
 
@@ -209,20 +243,24 @@
     const aiArea = document.getElementById("ai-area");
     const navStudy = document.getElementById("nav-study");
     const navAi = document.getElementById("nav-ai");
+    const topBar = document.querySelector(".top-bar");
 
     if(tab === 'study') {
       navStudy.classList.add("active");
       navAi.classList.remove("active");
       studyArea.style.display = "flex";
       aiArea.style.display = "none";
+      topBar.style.display = "flex"; // 学习时显示大标题
     } else {
       navAi.classList.add("active");
       navStudy.classList.remove("active");
       studyArea.style.display = "none";
       aiArea.style.display = "flex";
+      // 切换到AI时，为了让聊天框更大，可以隐藏大标题栏（看个人喜好，这里保留，但布局更紧凑）
     }
   }
 
+  // 窗口尺寸改变重置状态
   window.addEventListener('resize', () => {
     const studyArea = document.getElementById("study-area");
     const aiArea = document.getElementById("ai-area");
@@ -241,6 +279,7 @@
     }
   });
 
+  // 发音
   function speakDE(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -249,6 +288,7 @@
     speechSynthesis.speak(u);
   }
 
+  // 测试题
   function checkAns(selected, btn, correct) {
     const btns = btn.parentElement.querySelectorAll('.opt-btn');
     btns.forEach(b => b.disabled = true);
@@ -266,6 +306,7 @@
     }
   }
 
+  // AI 逻辑
   function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
   async function sendMsg() {
     const input = document.getElementById("aiInput");
@@ -307,6 +348,7 @@
     box.scrollTop = box.scrollHeight;
   }
 
+  // 初始化
   window.dispatchEvent(new Event('resize'));
 </script>
 </body>
