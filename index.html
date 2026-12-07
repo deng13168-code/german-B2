@@ -392,7 +392,7 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 谷歌高质量真人发音 =================
+  // ================= 国内网络稳定真人发音 (百度) =================
   function speakDE(text) {
     let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
     if (!cleanText) return;
@@ -402,17 +402,18 @@
       audioPlayer = null;
     }
 
-    // 强转小写，彻底断绝“拼字母”的底线可能
+    // 强转小写，彻底断绝“拼字母”的可能
     const safeText = cleanText.toLowerCase();
     
-    // 使用谷歌翻译接口，你在加速器环境下 100% 能连通
-    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(safeText)}&tl=de&client=tw-ob`;
+    // spd=4 是正常语速，spd=2 是慢速
+    const speed = currentRate === 1.0 ? 4 : 2;
+    const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(safeText)}&spd=${speed}&source=web`;
     
-    audioPlayer = new Audio(url);
-    audioPlayer.playbackRate = currentRate; 
+    audioPlayer = new Audio(audioUrl);
+    audioPlayer.playbackRate = 1.0; 
     
     audioPlayer.play().catch(e => {
-      console.log("音频加载失败", e);
+      console.log("百度接口播放失败", e);
     });
   }
 
