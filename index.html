@@ -392,27 +392,23 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 纯正真人发音流 (绝不拼字母) =================
+  // ================= 纯正海外人声 (配合加速器) =================
   function speakDE(text) {
-    // 1. 清洗文本
     let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
     if (!cleanText) return;
     
-    // 2. 停止上一个音频
     if(audioPlayer) {
       audioPlayer.pause();
       audioPlayer = null;
     }
 
-    // 3. 调用 StreamElements 高清流 (纯 MP3 德国女声，100% 跨域可用)
     const url = `https://api.streamelements.com/kappa/v2/speech?voice=Vicki&text=${encodeURIComponent(cleanText)}`;
-    
     audioPlayer = new Audio(url);
     audioPlayer.playbackRate = currentRate; 
     
+    // 沉默处理：绝不弹窗，如果加载失败就默默失败
     audioPlayer.play().catch(e => {
-      console.error("音频加载失败，请检查网络", e);
-      alert("音频加载较慢，请再点一次！");
+      console.log("网络加载失败，可能加速器节点不稳定");
     });
   }
 
