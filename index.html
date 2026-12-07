@@ -145,18 +145,16 @@
 
   /* ================= 响应式适配 ================= */
   @media (max-width: 767px) {
-    .bottom-nav { display: flex; } /* 手机显示底栏 */
+    .bottom-nav { display: flex; } 
     .view-section { padding-bottom: 120px; }
-    /* AI输入框防遮挡处理 */
     .ai-input-area { position: fixed; bottom: 100px; left: 20px; right: 20px; background: rgba(10,12,26,0.9); padding: 10px; border-radius: 30px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
     .chat-box { padding-bottom: 90px; }
   }
 
   @media (min-width: 768px) {
-    .bottom-nav { display: none; } /* 电脑隐藏底栏 */
+    .bottom-nav { display: none; } 
     .layout-container { display: grid; grid-template-columns: 1fr 400px; gap: 20px;}
     .view-section { display: none; }
-    /* 电脑端左侧强制显示今日学习，右侧强制显示AI，隐藏卡片Tab */
     #view-today { display: block !important; padding-bottom: 20px; }
     #view-ai { display: flex !important; border-left: 1px solid var(--glass-border); padding-bottom: 20px; }
     #view-cards { display: none !important; }
@@ -409,22 +407,14 @@
       if(taskState[k]) el.classList.add('checked');
       else el.classList.remove('checked');
     });
-    
-    // 如果全勾选，弹出成功提示
-    if(taskState.vocab && taskState.reading && taskState.exam && !isExamSubmitted) {
-      // 可以加个小撒花，这里略
-    }
   }
 
   // ================= 考试防剧透逻辑 =================
   function selectExamOpt(btn, opt, qNum) {
-    if(isExamSubmitted) return; // 已交卷不能改
-    
-    // 清除同组选中状态
+    if(isExamSubmitted) return; 
     const parent = btn.parentElement;
     const opts = parent.querySelectorAll('.exam-opt');
     opts.forEach(o => o.classList.remove('selected'));
-    
     btn.classList.add('selected');
     examAnswers[qNum || 1] = opt;
   }
@@ -437,17 +427,13 @@
     }
     
     isExamSubmitted = true;
-    
-    // 自动把测试模块打勾
     if(!taskState.exam) {
       taskState.exam = true;
       localStorage.setItem("day1_status", JSON.stringify(taskState));
       updateCheckboxes();
     }
 
-    // 结算批改
     const score = (examAnswers[1] === 'B' ? 1 : 0) + (examAnswers[2] === 'B' ? 1 : 0);
-    
     document.getElementById('exam-score').innerText = `得分：${score} / 2`;
     
     const u1 = document.getElementById('u-ans-1');
@@ -462,20 +448,33 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 语音合成 (防 Bug 版) =================
+  // ================= 终极发声引擎：有道真人发音 + 本地降级 =================
   function speakDE(text) {
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "de-DE"; 
-    u.rate = currentRate;
-    u.pitch = 1.0;
-    const voices = speechSynthesis.getVoices();
-    const deVoices = voices.filter(v => v.lang.startsWith('de'));
-    if (deVoices.length > 0) {
-      u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium')) || deVoices[0];
-    }
-    speechSynthesis.speak(u);
+    // 过滤掉括号里的中文，防止 TTS 读出乱七八糟的杂音
+    const cleanText = text.replace(/\(.*?\)/g, '').trim();
+    
+    // 调用有道真人发音接口
+    const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanText)}&le=de`;
+    
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = currentRate; // 设置语速 (0.6 或 1.0)
+    
+    audio.play().catch(err => {
+      console.warn("在线真人发音失败，降级使用本地系统语音。", err);
+      // 降级备用方案：系统 TTS
+      if (!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(cleanText);
+      u.lang = "de-DE"; 
+      u.rate = currentRate;
+      u.pitch = 1.0;
+      const voices = speechSynthesis.getVoices();
+      const deVoices = voices.filter(v => v.lang.startsWith('de'));
+      if (deVoices.length > 0) {
+        u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || deVoices[0];
+      }
+      speechSynthesis.speak(u);
+    });
   }
 
   function setRate(rate) {
@@ -485,7 +484,7 @@
     if(rate === 0.6) document.getElementById('rate-06').classList.add('active');
   }
 
-  // ================= 大模型 AI 对话 (严格防格式崩溃) =================
+  // ================= 大模型 AI 对话 =================
   let chatHistory = [{ role: "system", content: "你是一位严苛的歌德 B2 考官。请一针见血指出用户德语中的拼写、语法（词性、语序、变格）错误。如果用户要求出题，请利用你的全量数据生成一道全真模拟题，必须附带中文翻译和解析。" }];
   
   function jumpToAI() {
@@ -555,10 +554,8 @@
       nav.style.display = 'none';
       document.getElementById('view-today').style.display = 'block';
       document.getElementById('view-ai').style.display = 'flex';
-      // 电脑端为了保持界面整洁，卡片还是可以通过隐藏的方式不给看（或者也可以显示在左侧，但我们采用硬显示双屏）
     } else {
       nav.style.display = 'flex';
-      // 手机端恢复 tab 切换逻辑
       if(document.getElementById('view-ai').classList.contains('active')) {
         document.getElementById('view-today').style.display = 'none';
       }
