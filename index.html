@@ -295,7 +295,6 @@
   let taskState = JSON.parse(localStorage.getItem("day1_status")) || { vocab: false, reading: false, exam: false };
   let examAnswers = { 1: null, 2: null };
   let isExamSubmitted = false;
-  let audioPlayer = null;
 
   function init() {
     renderVocab();
@@ -392,28 +391,56 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 国内网络稳定真人发音 (百度) =================
+  // ================= 终极发声引擎：双管齐下 =================
+  let ttsPlayer = null;
+
   function speakDE(text) {
     let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
     if (!cleanText) return;
     
-    if(audioPlayer) {
-      audioPlayer.pause();
-      audioPlayer = null;
+    // 强行打断之前的播放
+    if(ttsPlayer) {
+      ttsPlayer.pause();
+      ttsPlayer = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
 
-    // 强转小写，彻底断绝“拼字母”的可能
+    // 强行小写防止拼字母
     const safeText = cleanText.toLowerCase();
-    
-    // spd=4 是正常语速，spd=2 是慢速
+
+    // 引擎一：先用系统原生语音立刻发音，确保 0 延迟绝对有声音，拒绝静音！
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(safeText + " . ");
+      u.lang = "de-DE";
+      u.rate = currentRate;
+      u.pitch = 1.0;
+      
+      const voices = window.speechSynthesis.getVoices();
+      const deVoices = voices.filter(v => v.lang.toLowerCase().includes('de'));
+      if (deVoices.length > 0) {
+        u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Siri')) || deVoices[0];
+      }
+      
+      window.speechSynthesis.speak(u);
+    }
+
+    // 引擎二：同时后台悄悄加载百度真人，如果加载好了，立刻顶上真人发音！
     const speed = currentRate === 1.0 ? 4 : 2;
     const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(safeText)}&spd=${speed}&source=web`;
     
-    audioPlayer = new Audio(audioUrl);
-    audioPlayer.playbackRate = 1.0; 
+    ttsPlayer = new Audio(audioUrl);
+    ttsPlayer.playbackRate = 1.0; 
     
-    audioPlayer.play().catch(e => {
-      console.log("百度接口播放失败", e);
+    ttsPlayer.play().then(() => {
+      // 如果百度发音成功，立刻掐断系统的机械音，无缝切换真人
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }).catch(e => {
+      // 如果百度加载失败，系统原音会继续播完，保证绝对不哑巴
+      console.log("真人音频加载失败，维持系统原音", e);
     });
   }
 
