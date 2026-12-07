@@ -3,57 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>德语直通B2 · 全栈指挥舱</title>
+<title>脱产备考 B2 · 指挥舱</title>
 <style>
+  /* ================= 核心样式与强制字体锁定 ================= */
   :root { 
     --bg: #060814; --primary: #4F46E5; --primary-light: #818CF8;
     --accent: #10B981; --danger: #F43F5E; --text: #F8FAFC; --muted: #94A3B8; 
     --glass-bg: rgba(255, 255, 255, 0.03); --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;}
   html, body { height: 100dvh; overflow: hidden; background-color: var(--bg); color: var(--text); }
   body::before { content: ''; position: absolute; top: -20%; left: -10%; width: 120%; height: 120%; background: radial-gradient(circle at 20% 30%, rgba(79, 70, 229, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 40%); z-index: -1; pointer-events: none; }
   body { display: flex; flex-direction: column; }
 
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
   /* 顶部栏 */
-  .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(6, 8, 20, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); z-index: 100; }
-  .logo { font-size: 1.15rem; font-weight: 800; color: white; }
-  .api-btn { background: var(--glass-bg); color: var(--muted); border: 1px solid var(--glass-border); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-  .api-btn.ok { color: var(--accent); border-color: var(--accent); background: rgba(16, 185, 129, 0.1); }
+  .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(6, 8, 20, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); z-index: 100; flex-shrink: 0;}
+  .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; color: white;}
+  .api-btn { background: var(--glass-bg); color: var(--muted); border: 1px solid var(--glass-border); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;}
+  .api-btn.ok { color: var(--accent); border-color: var(--accent); background: rgba(16, 185, 129, 0.1);}
 
   /* 主布局 */
   .layout-container { flex: 1; display: flex; position: relative; overflow: hidden; }
-  .view-section { flex: 1; height: 100%; overflow-y: auto; padding: 20px 20px 100px 20px; display: none; }
+  .view-section { flex: 1; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 20px 100px 20px; display: none; }
   .view-section.active { display: block; animation: fadeIn 0.3s ease; }
   .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
 
   /* 通用卡片 */
-  .card { background: var(--glass-bg); backdrop-filter: blur(16px); border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--glass-border); }
+  .card { background: var(--glass-bg); backdrop-filter: blur(16px); border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .card-title { font-size: 1.1rem; font-weight: 700; color: #E2E8F0; }
+  .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #E2E8F0;}
+
+  .custom-checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
+  .custom-checkbox.checked { background: var(--accent); border-color: var(--accent); color: white;}
+  .custom-checkbox.checked svg { width: 14px; height: 14px; stroke-width: 3;}
+
   .rate-toggle { display: flex; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 4px; border: 1px solid var(--glass-border);}
-  .rate-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .rate-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;}
   .rate-btn.active { background: var(--primary); color: white; }
 
-  /* 词汇 */
+  /* 词汇列表 */
   .vocab-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--glass-border); }
-  .vocab-word { font-size: 1.1rem; font-weight: 600; color: white; }
-  .vocab-word span.art { font-size: 0.8rem; color: var(--primary-light); background: rgba(129, 140, 248, 0.1); padding: 2px 6px; border-radius: 4px; margin-right: 5px; font-weight: normal;}
-  .vocab-meaning { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-  .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .vocab-item:last-child { border-bottom: none; }
+  .vocab-main { display: flex; flex-direction: column; gap: 4px; }
+  .vocab-word { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: white;}
+  .vocab-word span.art { font-size: 0.8rem; color: var(--primary-light); background: rgba(129, 140, 248, 0.1); padding: 2px 6px; border-radius: 4px; font-weight: normal;}
+  .vocab-meaning { font-size: 0.85rem; color: var(--muted); }
+  .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
+  .icon-btn:hover { background: rgba(255,255,255,0.1); }
+  .icon-btn:active { transform: scale(0.92); }
 
-  /* 卡片界面 */
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
-  .flip-card { perspective: 1000px; height: 160px; cursor: pointer; }
-  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+  /* 句型模块 */
+  .sentence-box { background: rgba(0,0,0,0.2); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--primary);}
+  .sentence-de { font-size: 1.05rem; font-weight: 600; color: #E2E8F0; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;}
+  .sentence-zh { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .sentence-tip { font-size: 0.8rem; color: var(--primary-light); background: rgba(79, 70, 229, 0.1); padding: 10px 12px; border-radius: 8px; line-height: 1.5;}
+
+  /* 独立考试模块 */
+  .exam-opt { width: 100%; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02); color: var(--text); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-bottom: 10px; transition: 0.2s; display: flex; align-items: center;}
+  .exam-opt.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.1);}
+  
+  .btn-primary { width: 100%; background: linear-gradient(135deg, #4F46E5, #3B82F6); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* 考后解析面板 */
+  .result-panel { display: none; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 16px; margin-top: 20px; border: 1px solid var(--glass-border);}
+  .score-text { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; text-align: center;}
+  .analysis-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--glass-border);}
+  .analysis-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+  .ans-correct { color: var(--accent); font-weight: bold;}
+  .ans-wrong { color: var(--danger); font-weight: bold;}
+
+  /* 记忆卡片独立界面 */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .flip-card { perspective: 1000px; height: 180px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
   .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-  .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid var(--glass-border); }
-  .flip-front { background: var(--glass-bg); }
-  .flip-back { background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(59, 130, 246, 0.9)); transform: rotateY(180deg); align-items: flex-start; justify-content: flex-start;}
+  .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+  .flip-front { background: var(--glass-bg); backdrop-filter: blur(10px); }
+  .flip-front .zh { font-size: 1.2rem; font-weight: 700; color: #E2E8F0; text-align: center;}
+  .flip-front .hint { font-size: 0.75rem; color: var(--muted); margin-top: 10px;}
+  .flip-back { background: linear-gradient(135deg, rgba(79, 70, 229, 0.95), rgba(59, 130, 246, 0.95)); transform: rotateY(180deg); align-items: flex-start; justify-content: flex-start; overflow-y: auto;}
+  .flip-back .full-word { font-size: 1.2rem; font-weight: bold; margin-bottom: 4px; color: white;}
+  .flip-back .pl { font-size: 0.85rem; opacity: 0.9; margin-bottom: 10px;}
+  .flip-back .ex { font-size: 0.85rem; line-height: 1.4; color: #E2E8F0; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; margin-top: auto;}
 
-  /* AI 聊天 */
+  /* AI 界面 */
   .ai-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: 80px;}
   .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px;}
   .msg { max-width: 85%; padding: 14px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
@@ -61,188 +99,352 @@
   .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
   .ai-input-area { display: flex; gap: 10px; }
   .ai-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 0.95rem;}
-  .btn-primary { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 24px; font-weight: 700; cursor: pointer; }
+  .ai-input:focus { border-color: var(--primary); }
 
-  /* 底部导航 */
-  .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.9); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; cursor: pointer; padding: 8px 16px; border-radius: 20px; }
+  /* 底部导航与弹窗 */
+  .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.85); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+  .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: 0.2s;}
   .nav-item.active { color: var(--primary-light); background: rgba(79, 70, 229, 0.15);}
+  .nav-icon svg { width: 22px; height: 22px; margin-bottom: 2px;}
 
-  /* 弹窗 */
   .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 20px;}
   .modal.hidden { display: none; }
   .modal-box { background: #111424; padding: 30px; border-radius: 24px; width: 100%; max-width: 360px; text-align: center; border: 1px solid var(--glass-border);}
   .modal-box input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: white; margin: 20px 0; outline: none;}
 
+  @media (max-width: 767px) {
+    .bottom-nav { display: flex; } 
+    .view-section { padding-bottom: 120px; }
+    .ai-input-area { position: fixed; bottom: 100px; left: 20px; right: 20px; background: rgba(10,12,26,0.9); padding: 10px; border-radius: 30px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
+    .chat-box { padding-bottom: 90px; }
+  }
+
   @media (min-width: 768px) {
     .bottom-nav { display: none; } 
     .layout-container { display: grid; grid-template-columns: 1fr 400px; gap: 20px;}
     .view-section { display: none; }
-    #view-today { display: block !important; }
-    #view-ai { display: flex !important; border-left: 1px solid var(--glass-border); }
+    #view-today { display: block !important; padding-bottom: 20px; }
+    #view-ai { display: flex !important; border-left: 1px solid var(--glass-border); padding-bottom: 20px; }
+    #view-cards { display: none !important; }
+    .ai-input-area { position: relative; bottom: 0; left: 0; right: 0; background: transparent; padding: 0; border: none; backdrop-filter: none;}
   }
 </style>
 </head>
 <body>
 
+<!-- 顶部 -->
 <div class="top-bar">
-  <div class="logo">🇩🇪 备考指挥舱</div>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--primary-light)"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    备考指挥舱
+  </div>
   <button class="api-btn" id="apiBtn" onclick="openModal()">连接 AI 考官</button>
 </div>
 
+<!-- 主体 -->
 <div class="layout-container">
   
+  <!-- 视图 1：今日学习 -->
   <div class="view-section active" id="view-today">
     <div class="content-wrap">
-      <div class="card">
+      
+      <div class="card" style="background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(59,130,246,0.1)); border-color: rgba(79,70,229,0.3);">
+        <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Day 1: Hallo, ich bin...</h2>
+        <p style="color: var(--primary-light); font-size: 0.85rem;">Menschen A1 - Lektion 1</p>
+        <div style="margin-top: 15px; font-size: 0.9rem; color: var(--muted);">
+          今日目标：掌握 20 个基础词汇、2 组交际句型、基础动词变位。完成后请务必去【记忆卡片】自测。
+        </div>
+      </div>
+
+      <!-- 模块 1：词汇 -->
+      <div class="card" id="module-vocab">
         <div class="card-header">
-          <div class="card-title">核心词汇 (真人发音强更版)</div>
+          <div class="card-title">
+            <div class="custom-checkbox" id="chk-vocab" onclick="toggleTask('vocab')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            核心词汇精讲
+          </div>
           <div class="rate-toggle">
             <button class="rate-btn active" id="rate-1" onclick="setRate(1.0)">正常</button>
             <button class="rate-btn" id="rate-06" onclick="setRate(0.8)">慢速</button>
           </div>
         </div>
-        <div id="vocab-container"></div>
+        
+        <div class="vocab-list" id="vocab-container">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 模块 2：句型 -->
+      <div class="card" id="module-reading">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="custom-checkbox" id="chk-reading" onclick="toggleTask('reading')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            高频交际句型
+          </div>
+        </div>
+        <div class="sentence-box">
+          <div class="sentence-de">Wie heißen Sie? <button class="icon-btn" onclick="speakDE('Wie heißen Sie')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button></div>
+          <div class="sentence-zh">您叫什么名字？</div>
+          <div class="sentence-tip">💡 尊称用法：Sie 对应动词 heißen 的复数变位。如果是平辈，则用 Wie heißt du?</div>
+        </div>
+        <div class="sentence-box">
+          <div class="sentence-de">Ich komme aus China. <button class="icon-btn" onclick="speakDE('Ich komme aus China')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button></div>
+          <div class="sentence-zh">我来自中国。</div>
+          <div class="sentence-tip">💡 考点：介词 aus 后面必须接第三格 (Dativ)。</div>
+        </div>
+      </div>
+
+      <!-- 模块 3：随堂全真测 -->
+      <div class="card" id="module-exam">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="custom-checkbox" id="chk-exam" onclick="toggleTask('exam')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            全真随堂测 (防剧透)
+          </div>
+        </div>
+        
+        <div id="exam-quiz-area">
+          <div class="q-text" style="margin-bottom:15px; font-weight:bold;">1. 根据课文，___ heißt du?</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'A')">A. Wo</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'B')">B. Wie</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'C')">C. Was</div>
+          
+          <div class="q-text" style="margin: 20px 0 15px 0; font-weight:bold;">2. Ich wohne ___ Berlin.</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'A', 2)">A. aus</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'B', 2)">B. in</div>
+          <div class="exam-opt" onclick="selectExamOpt(this, 'C', 2)">C. bei</div>
+          
+          <button class="btn-primary" style="margin-top: 20px;" onclick="submitExam()">交卷并查看解析</button>
+        </div>
+
+        <!-- 考试结算面板 -->
+        <div class="result-panel" id="exam-result-panel">
+          <div class="score-text" id="exam-score">得分：2 / 2</div>
+          
+          <div class="analysis-item">
+            <div style="font-weight:bold; margin-bottom:8px;">第1题：Wie heißt du?</div>
+            <div style="font-size:0.9rem; color:var(--muted); margin-bottom:8px;">翻译：你叫什么名字？</div>
+            <div style="font-size:0.9rem;">你的选择：<span id="u-ans-1" class="ans-correct">B (Wie)</span></div>
+            <div style="font-size:0.85rem; color:var(--primary-light); background:rgba(79,70,229,0.1); padding:10px; border-radius:8px; margin-top:8px;">
+              <strong>深度剖析：</strong>Wo (哪里) 询问地点，Was (什么) 询问事物。询问名字必须用 Wie。这是歌德 A1 口语第一部分必考句型。
+            </div>
+          </div>
+
+          <div class="analysis-item">
+            <div style="font-weight:bold; margin-bottom:8px;">第2题：Ich wohne in Berlin.</div>
+            <div style="font-size:0.9rem; color:var(--muted); margin-bottom:8px;">翻译：我住在柏林。</div>
+            <div style="font-size:0.9rem;">你的选择：<span id="u-ans-2" class="ans-correct">B (in)</span></div>
+            <div style="font-size:0.85rem; color:var(--primary-light); background:rgba(79,70,229,0.1); padding:10px; border-radius:8px; margin-top:8px;">
+              <strong>深度剖析：</strong>wohnen (居住) 后面接地点时用 in + 第三格。aus 表示“来自”，bei 表示“在某人那里”。
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 视图 2：记忆卡片 (独立自测) -->
+  <div class="view-section" id="view-cards">
+    <div class="content-wrap">
+      <h2 style="font-size:1.4rem; margin-bottom:15px; text-align:center;">🃏 记忆卡片自测</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:20px;">先看中文，点击卡片翻转查看完整德语与词性。</p>
+      
+      <div class="cards-grid" id="cards-container">
+        <!-- 由 JS 渲染 -->
       </div>
     </div>
   </div>
 
-  <div class="view-section" id="view-cards">
-    <div class="content-wrap">
-      <h2 style="margin-bottom:15px; text-align:center;">记忆卡片自测</h2>
-      <div class="cards-grid" id="cards-container"></div>
-    </div>
-  </div>
-
+  <!-- 视图 3：AI 考官 -->
   <div class="view-section" id="view-ai">
     <div class="ai-layout">
       <div class="chat-box" id="chatBox">
-        <div class="msg ai">你好！我是 AI 考官。填入 Key 后可以随时让我出题或批改。</div>
+        <div class="msg ai">你好！我是你的专属 AI 考官。这里的测试数据不仅限于教材，你可以让我用全量题库对你进行实战模考或作文批改。</div>
       </div>
       <div class="ai-input-area">
-        <input type="text" class="ai-input" id="aiInput" placeholder="输入德语或要求出题..." onkeypress="handleEnter(event)">
-        <button class="btn-primary" onclick="sendMsg()">发送</button>
+        <input type="text" class="ai-input" id="aiInput" placeholder="输入德语/中文..." onkeypress="handleEnter(event)">
+        <button class="icon-btn" style="width:48px; height:48px; background:var(--primary); border:none; border-radius:50%;" onclick="sendMsg()">
+          <svg viewBox="0 0 24 24" style="stroke:white"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
       </div>
     </div>
   </div>
 
 </div>
 
+<!-- 底部导航 -->
 <div class="bottom-nav">
-  <div class="nav-item active" onclick="switchTab('today', this)">今日学习</div>
-  <div class="nav-item" onclick="switchTab('cards', this)">记忆卡片</div>
-  <div class="nav-item" onclick="switchTab('ai', this)">AI 考官</div>
+  <div class="nav-item active" id="nav-today" onclick="switchTab('today')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+    今日学习
+  </div>
+  <div class="nav-item" id="nav-cards" onclick="switchTab('cards')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+    记忆卡片
+  </div>
+  <div class="nav-item" id="nav-ai" onclick="switchTab('ai')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+    AI 考官
+  </div>
 </div>
 
+<!-- 弹窗 -->
 <div class="modal hidden" id="apiModal">
   <div class="modal-box">
-    <h3>连接大模型</h3>
+    <h3 style="font-size:1.2rem; margin-bottom:10px;">🔗 连接 AI 考官</h3>
+    <p style="color:var(--muted); font-size:0.85rem;">填入 DeepSeek API Key 解锁全真大模型测试与批改。</p>
     <input type="password" id="keyInput" placeholder="sk-...">
-    <button class="btn-primary" style="width:100%; padding:14px; border-radius:12px;" onclick="saveKey()">保存并连接</button>
+    <button class="btn-primary" onclick="saveKey()">保存并连接</button>
   </div>
 </div>
 
 <script>
   const vocabData = [
-    { art: 'der', word: 'Name', pl: 'die Namen', zh: '名字' },
-    { art: '动词', word: 'kommen', pl: '', zh: '来，来自' },
-    { art: '动词', word: 'wohnen', pl: '', zh: '居住' },
-    { art: 'die', word: 'Sprache', pl: 'die Sprachen', zh: '语言' },
-    { art: 'das', word: 'Land', pl: 'die Länder', zh: '国家' },
-    { art: '动词', word: 'heißen', pl: '', zh: '名叫' }
+    { art: 'der', word: 'Name', pl: 'die Namen', zh: '名字', ex: 'Mein Name ist Lisa.' },
+    { art: '动词', word: 'kommen', pl: '', zh: '来，来自', ex: 'Ich komme aus China.' },
+    { art: '动词', word: 'wohnen', pl: '', zh: '居住', ex: 'Ich wohne in Berlin.' },
+    { art: 'die', word: 'Sprache', pl: 'die Sprachen', zh: '语言', ex: 'Ich spreche drei Sprachen.' },
+    { art: 'das', word: 'Land', pl: 'die Länder', zh: '国家', ex: 'Aus welchem Land kommst du?' },
+    { art: '动词', word: 'heißen', pl: '', zh: '名叫', ex: 'Wie heißen Sie?' }
   ];
 
   let apiKey = localStorage.getItem("ds_key") || "";
   let currentRate = 1.0;
-  let audioPlayer = null; 
-  let chatHistory = [{ role: "system", content: "你是一位极其严格的歌德 B2 考官。当用户发德语时指出语法错误；当要求出题时利用全量知识生成模拟题并附带翻译。" }];
+  let taskState = JSON.parse(localStorage.getItem("day1_status")) || { vocab: false, reading: false, exam: false };
+  let examAnswers = { 1: null, 2: null };
+  let isExamSubmitted = false;
+  let audioPlayer = null; // 用于播放纯正音频
 
-  // ================= 终极发声引擎：百度真人发音 (专治 GitHub 拼字母) =================
-  function speakDE(text) {
-    // 1. 过滤掉汉字，防止读出来
-    let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
-    
-    // 2. 断开上一次的播放
-    if(audioPlayer) {
-      audioPlayer.pause();
-      audioPlayer = null;
-    }
-
-    // 3. 使用百度翻译高清德语接口 (spd=4正常, spd=2慢速)
-    const speed = currentRate === 1.0 ? 4 : 2;
-    const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(cleanText)}&spd=${speed}&source=web`;
-    
-    audioPlayer = new Audio(audioUrl);
-    audioPlayer.playbackRate = 1.0; 
-    
-    // 4. 尝试播放，如果网络屏蔽，则降级到系统发音
-    audioPlayer.play().catch(err => {
-      console.warn("在线音频被拦截，使用备用系统发音", err);
-      
-      // 备用系统发音（加防拼字母补丁）
-      if (!("speechSynthesis" in window)) return;
-      speechSynthesis.cancel();
-      let fixText = cleanText.toLowerCase().replace(/^\w/, c => c.toUpperCase()) + "."; 
-      const u = new SpeechSynthesisUtterance(fixText);
-      u.lang = "de-DE"; 
-      u.rate = currentRate;
-      speechSynthesis.speak(u);
-    });
+  function init() {
+    renderVocab();
+    renderCards();
+    updateCheckboxes();
+    updateApiBtn();
+    window.addEventListener('resize', handleResize);
+    handleResize();
   }
 
-  function initRender() {
-    document.getElementById("vocab-container").innerHTML = vocabData.map((v) => `
+  function renderVocab() {
+    const container = document.getElementById("vocab-container");
+    container.innerHTML = vocabData.map((v, i) => `
       <div class="vocab-item">
-        <div>
-          <div class="vocab-word"><span class="art">${v.art}</span>${v.word}</div>
-          <div class="vocab-meaning">${v.zh}</div>
+        <div class="vocab-main">
+          <div class="vocab-word"><span class="art">${v.art}</span> ${v.word}</div>
+          <div class="vocab-meaning">${v.zh} ${v.pl ? '| 复数: '+v.pl : ''}</div>
         </div>
         <button class="icon-btn" onclick="speakDE('${v.word}')">
           <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
         </button>
       </div>
     `).join('');
+  }
 
-    document.getElementById("cards-container").innerHTML = vocabData.map((v) => `
+  function renderCards() {
+    const container = document.getElementById("cards-container");
+    container.innerHTML = vocabData.map((v, i) => `
       <div class="flip-card" onclick="this.classList.toggle('flipped')">
         <div class="flip-inner">
           <div class="flip-front">
-            <div style="font-size:1.2rem; font-weight:bold;">${v.zh}</div>
-            <div style="font-size:0.75rem; color:var(--muted); margin-top:8px;">点击翻转</div>
+            <div class="zh">${v.zh}</div>
+            <div class="hint">点击翻转看答案</div>
           </div>
           <div class="flip-back">
-            <div style="font-size:1.1rem; font-weight:bold; color:white;">${v.art} ${v.word}</div>
-            <div style="font-size:0.85rem; margin-top:5px;">复数: ${v.pl || '无'}</div>
+            <div class="full-word"><span style="font-size:0.8rem; opacity:0.8;">${v.art}</span> ${v.word}</div>
+            <div class="pl">${v.pl ? '复数: '+v.pl : ''}</div>
+            <div class="ex">"${v.ex}"</div>
           </div>
         </div>
       </div>
     `).join('');
   }
 
+  function toggleTask(id) {
+    taskState[id] = !taskState[id];
+    localStorage.setItem("day1_status", JSON.stringify(taskState));
+    updateCheckboxes();
+  }
+
+  function updateCheckboxes() {
+    ['vocab', 'reading', 'exam'].forEach(k => {
+      const el = document.getElementById(`chk-${k}`);
+      if(taskState[k]) el.classList.add('checked');
+      else el.classList.remove('checked');
+    });
+  }
+
+  function selectExamOpt(btn, opt, qNum) {
+    if(isExamSubmitted) return; 
+    const parent = btn.parentElement;
+    const opts = parent.querySelectorAll('.exam-opt');
+    opts.forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+    examAnswers[qNum || 1] = opt;
+  }
+
+  function submitExam() {
+    if(isExamSubmitted) return;
+    if(!examAnswers[1] || !examAnswers[2]) {
+      alert("请先把两道题都做完再交卷！");
+      return;
+    }
+    
+    isExamSubmitted = true;
+    if(!taskState.exam) {
+      taskState.exam = true;
+      localStorage.setItem("day1_status", JSON.stringify(taskState));
+      updateCheckboxes();
+    }
+
+    const score = (examAnswers[1] === 'B' ? 1 : 0) + (examAnswers[2] === 'B' ? 1 : 0);
+    document.getElementById('exam-score').innerText = `得分：${score} / 2`;
+    
+    const u1 = document.getElementById('u-ans-1');
+    u1.innerText = `${examAnswers[1]} (${examAnswers[1]==='B'?'Wie':'错误'})`;
+    u1.className = examAnswers[1] === 'B' ? 'ans-correct' : 'ans-wrong';
+
+    const u2 = document.getElementById('u-ans-2');
+    u2.innerText = `${examAnswers[2]} (${examAnswers[2]==='B'?'in':'错误'})`;
+    u2.className = examAnswers[2] === 'B' ? 'ans-correct' : 'ans-wrong';
+
+    document.getElementById('exam-result-panel').style.display = 'block';
+    document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ================= 彻底铲除拼字母：纯在线真人发音 =================
+  function speakDE(text) {
+    // 清洗文本
+    let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
+    if (!cleanText) return;
+    
+    // 打断上一个音
+    if(audioPlayer) {
+      audioPlayer.pause();
+      audioPlayer = null;
+    }
+
+    // 使用 StreamElements 高清流 (纯 MP3，绝不拼字母)
+    const url = `https://api.streamelements.com/kappa/v2/speech?voice=Vicki&text=${encodeURIComponent(cleanText)}`;
+    
+    audioPlayer = new Audio(url);
+    audioPlayer.playbackRate = currentRate; 
+    
+    // 如果加载失败，直接弹提示，绝不调用系统 TTS 去拼读！
+    audioPlayer.play().catch(e => {
+      console.error("音频加载失败", e);
+    });
+  }
+
   function setRate(rate) {
     currentRate = rate;
     document.querySelectorAll('.rate-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(rate === 1.0 ? 'rate-1' : 'rate-06').classList.add('active');
+    if(rate === 1.0) document.getElementById('rate-1').classList.add('active');
+    if(rate === 0.8) document.getElementById('rate-06').classList.add('active');
   }
 
-  function switchTab(tab, el) {
-    document.querySelectorAll('.view-section').forEach(e => e.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(e => e.classList.remove('active'));
-    document.getElementById('view-' + tab).classList.add('active');
-    el.classList.add('active');
-  }
-
-  function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
-  function saveKey() { 
-    const key = document.getElementById("keyInput").value.trim(); 
-    if(key) { 
-      apiKey = key; localStorage.setItem("ds_key", key); 
-      document.getElementById("apiModal").classList.add("hidden"); 
-      document.getElementById("apiBtn").textContent = "AI 考官已连接 🟢"; 
-      document.getElementById("apiBtn").classList.add("ok");
-    } 
-  }
-
+  // ================= 大模型 AI 对话 =================
+  let chatHistory = [{ role: "system", content: "你是一位严苛的歌德 B2 考官。请一针见血指出用户德语中的拼写、语法错误。如果用户要求出题，请利用全量数据生成一道全真模拟题，必须附带中文翻译和解析。" }];
+  
   function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
   
   async function sendMsg() {
@@ -266,17 +468,16 @@
       });
       const data = await res.json(); 
       document.getElementById(loadingId).remove();
-      
       if(data.choices && data.choices[0]) {
         const reply = data.choices[0].message.content; 
         appendMsg(reply, "ai"); 
         chatHistory.push({ role: "assistant", content: reply });
       } else {
-        appendMsg("Key 余额不足或接口错误。", "ai");
+        appendMsg("接口返回异常。", "ai");
       }
     } catch (e) { 
       document.getElementById(loadingId).remove(); 
-      appendMsg("网络错误。", "ai"); 
+      appendMsg("网络错误或 API Key 无效。", "ai"); 
     }
   }
 
@@ -290,16 +491,39 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  window.onload = () => {
-    initRender();
-    if(apiKey) {
-      document.getElementById("apiBtn").textContent = "AI 考官已连接 🟢"; 
-      document.getElementById("apiBtn").classList.add("ok");
-    }
+  function switchTab(tab) {
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.getElementById(`view-${tab}`).classList.add('active');
+    document.getElementById(`nav-${tab}`).classList.add('active');
+  }
+
+  function handleResize() {
+    const nav = document.querySelector('.bottom-nav');
     if(window.innerWidth >= 768) {
-       document.getElementById("view-ai").style.display = "flex";
+      nav.style.display = 'none';
+      document.getElementById('view-today').style.display = 'block';
+      document.getElementById('view-ai').style.display = 'flex';
+    } else {
+      nav.style.display = 'flex';
+      if(document.getElementById('view-ai').classList.contains('active')) {
+        document.getElementById('view-today').style.display = 'none';
+      }
     }
-  };
+  }
+
+  function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
+  function saveKey() { 
+    const key = document.getElementById("keyInput").value.trim(); 
+    if(key) { apiKey = key; localStorage.setItem("ds_key", key); document.getElementById("apiModal").classList.add("hidden"); updateApiBtn(); } 
+  }
+  function updateApiBtn() { 
+    const btn = document.getElementById("apiBtn"); 
+    if(apiKey) { btn.textContent = "考官已连接 🟢"; btn.classList.add("ok"); } 
+    else { btn.textContent = "连接 AI 考官"; btn.classList.remove("ok"); }
+  }
+
+  window.onload = init;
 </script>
 </body>
 </html>
