@@ -8,9 +8,9 @@
   /* ================= 核心样式与强制字体锁定 ================= */
   :root { 
     --bg: #060814; 
-    --primary: #4F46E5; /* 极光蓝紫 */
+    --primary: #4F46E5; 
     --primary-light: #818CF8;
-    --accent: #10B981; /* 翡翠绿 */
+    --accent: #10B981; 
     --danger: #F43F5E; 
     --text: #F8FAFC; 
     --muted: #94A3B8; 
@@ -29,7 +29,6 @@
 
   html, body { height: 100%; height: 100dvh; overflow: hidden; background-color: var(--bg); color: var(--text); }
   
-  /* 极光背景动效 */
   body::before {
     content: ''; position: absolute; top: -20%; left: -10%; width: 120%; height: 120%;
     background: radial-gradient(circle at 20% 30%, rgba(79, 70, 229, 0.15) 0%, transparent 40%),
@@ -39,7 +38,6 @@
 
   body { display: flex; flex-direction: column; }
 
-  /* ================= SVG 图标统一类 ================= */
   svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* 顶部栏 */
@@ -60,22 +58,20 @@
   .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
 
-  /* ================= 通用卡片 ================= */
+  /* 通用卡片 */
   .card { background: var(--glass-bg); backdrop-filter: blur(16px); border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #E2E8F0;}
 
-  /* 模块打勾 */
   .custom-checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
   .custom-checkbox.checked { background: var(--accent); border-color: var(--accent); color: white;}
   .custom-checkbox.checked svg { width: 14px; height: 14px; stroke-width: 3;}
 
-  /* 倍速按钮 */
   .rate-toggle { display: flex; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 4px; border: 1px solid var(--glass-border);}
   .rate-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;}
   .rate-btn.active { background: var(--primary); color: white; }
 
-  /* ================= 词汇列表 ================= */
+  /* 词汇列表 */
   .vocab-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--glass-border); }
   .vocab-item:last-child { border-bottom: none; }
   .vocab-main { display: flex; flex-direction: column; gap: 4px; }
@@ -86,20 +82,19 @@
   .icon-btn:hover { background: rgba(255,255,255,0.1); }
   .icon-btn:active { transform: scale(0.92); }
 
-  /* ================= 句型模块 ================= */
+  /* 句型模块 */
   .sentence-box { background: rgba(0,0,0,0.2); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--primary);}
   .sentence-de { font-size: 1.05rem; font-weight: 600; color: #E2E8F0; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;}
   .sentence-zh { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
   .sentence-tip { font-size: 0.8rem; color: var(--primary-light); background: rgba(79, 70, 229, 0.1); padding: 10px 12px; border-radius: 8px; line-height: 1.5;}
 
-  /* ================= 独立考试模块 ================= */
+  /* 独立考试模块 */
   .exam-opt { width: 100%; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02); color: var(--text); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-bottom: 10px; transition: 0.2s; display: flex; align-items: center;}
   .exam-opt.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.1);}
   
   .btn-primary { width: 100%; background: linear-gradient(135deg, #4F46E5, #3B82F6); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
   .btn-primary:active { transform: scale(0.98); }
 
-  /* 考后解析面板 */
   .result-panel { display: none; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 16px; margin-top: 20px; border: 1px solid var(--glass-border);}
   .score-text { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; text-align: center;}
   .analysis-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--glass-border);}
@@ -107,7 +102,7 @@
   .ans-correct { color: var(--accent); font-weight: bold;}
   .ans-wrong { color: var(--danger); font-weight: bold;}
 
-  /* ================= 记忆卡片独立界面 ================= */
+  /* 记忆卡片独立界面 */
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
   .flip-card { perspective: 1000px; height: 180px; cursor: pointer; }
   .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
@@ -121,7 +116,7 @@
   .flip-back .pl { font-size: 0.85rem; opacity: 0.9; margin-bottom: 10px;}
   .flip-back .ex { font-size: 0.85rem; line-height: 1.4; color: #E2E8F0; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; margin-top: auto;}
 
-  /* ================= AI 界面 ================= */
+  /* AI 界面 */
   .ai-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: 80px;}
   .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px;}
   .msg { max-width: 85%; padding: 14px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
@@ -131,7 +126,7 @@
   .ai-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 0.95rem;}
   .ai-input:focus { border-color: var(--primary); }
 
-  /* ================= 底部导航与弹窗 ================= */
+  /* 底部导航与弹窗 */
   .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
   .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: 0.2s;}
   .nav-item.active { color: var(--primary-light); background: rgba(79, 70, 229, 0.15);}
@@ -143,7 +138,7 @@
   .modal-box input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: white; margin: 20px 0; outline: none;}
   .modal-box input:focus { border-color: var(--primary); }
 
-  /* ================= 响应式适配 ================= */
+  /* 响应式适配 */
   @media (max-width: 767px) {
     .bottom-nav { display: flex; } 
     .view-section { padding-bottom: 120px; }
@@ -334,7 +329,6 @@
 </div>
 
 <script>
-  // ================= 核心数据配置 =================
   const vocabData = [
     { art: 'der', word: 'Name', pl: 'die Namen', zh: '名字', ex: 'Mein Name ist Lisa.' },
     { art: '动词', word: 'kommen', pl: '', zh: '来，来自', ex: 'Ich komme aus China.' },
@@ -350,7 +344,6 @@
   let examAnswers = { 1: null, 2: null };
   let isExamSubmitted = false;
 
-  // ================= 初始化渲染 =================
   function init() {
     renderVocab();
     renderCards();
@@ -358,6 +351,9 @@
     updateApiBtn();
     window.addEventListener('resize', handleResize);
     handleResize();
+    
+    // 预加载本地 TTS 列表
+    if ('speechSynthesis' in window) { speechSynthesis.getVoices(); }
   }
 
   function renderVocab() {
@@ -394,7 +390,6 @@
     `).join('');
   }
 
-  // ================= 进度与打卡 =================
   function toggleTask(id) {
     taskState[id] = !taskState[id];
     localStorage.setItem("day1_status", JSON.stringify(taskState));
@@ -409,7 +404,6 @@
     });
   }
 
-  // ================= 考试防剧透逻辑 =================
   function selectExamOpt(btn, opt, qNum) {
     if(isExamSubmitted) return; 
     const parent = btn.parentElement;
@@ -448,30 +442,36 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 终极发声引擎：有道真人发音 + 本地降级 =================
+  // ================= 终极发声引擎：彻底清洗文本，保证真人发音 =================
   function speakDE(text) {
-    // 过滤掉括号里的中文，防止 TTS 读出乱七八糟的杂音
-    const cleanText = text.replace(/\(.*?\)/g, '').trim();
+    // 深度清洗：去掉中文括号、中文释义、以及所有标点符号，只保留纯德语字母和空格
+    let cleanText = text.replace(/\(.*?\)/g, '')
+                        .replace(/[\u4e00-\u9fa5]/g, '')
+                        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, "")
+                        .trim();
     
-    // 调用有道真人发音接口
+    if (!cleanText) return;
+    
+    // 强制调用有道真人发音
     const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanText)}&le=de`;
-    
     const audio = new Audio(audioUrl);
-    audio.playbackRate = currentRate; // 设置语速 (0.6 或 1.0)
+    audio.playbackRate = currentRate;
     
     audio.play().catch(err => {
-      console.warn("在线真人发音失败，降级使用本地系统语音。", err);
-      // 降级备用方案：系统 TTS
+      console.warn("在线真人发音失败，降级系统语音。", err);
+      // 降级方案：强开设备上最好的语音包
       if (!("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(cleanText);
       u.lang = "de-DE"; 
       u.rate = currentRate;
       u.pitch = 1.0;
+      
       const voices = speechSynthesis.getVoices();
       const deVoices = voices.filter(v => v.lang.startsWith('de'));
       if (deVoices.length > 0) {
-        u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || deVoices[0];
+        // 优先挑选 Natural, Premium, Google, Siri 等高质量发声人声
+        u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium') || v.name.includes('Anna') || v.name.includes('Siri')) || deVoices[0];
       }
       speechSynthesis.speak(u);
     });
@@ -562,7 +562,6 @@
     }
   }
 
-  // ================= 设置 =================
   function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
   function saveKey() { 
     const key = document.getElementById("keyInput").value.trim(); 
@@ -574,7 +573,6 @@
     else { btn.textContent = "连接 AI 考官"; btn.classList.remove("ok"); }
   }
 
-  // 加载
   window.onload = init;
 </script>
 </body>
