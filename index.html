@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>直通 B2 · 备考指挥舱</title>
 <style>
-  /* 🚨 极其暴力的字体重置，防止手机浏览器强制替换手写体 */
+  /* 强制重置字体 */
   html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video, button, input {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif !important;
     -webkit-font-smoothing: antialiased;
@@ -22,7 +22,7 @@
 
   body { 
     background-color: var(--bg); color: var(--text); 
-    height: 100vh; height: 100dvh; /* 适配手机端动态地址栏 */
+    height: 100vh; height: 100dvh; 
     display: flex; flex-direction: column; overflow: hidden; 
   }
 
@@ -71,7 +71,7 @@
   .feedback { margin-top: 16px; font-size: 0.9rem; padding: 14px; border-radius: 12px; display: none; line-height: 1.5; background: var(--card); }
 
   /* === 右侧/手机端 AI 区 === */
-  .ai-area { display: none; flex-direction: column; background: var(--bg); border-left: 1px solid var(--border); flex-shrink: 0; width: 100%; height: 100%; }
+  .ai-area { display: none; flex-direction: column; background: var(--bg); border-left: 1px solid var(--border); flex-shrink: 0; }
   .ai-header { padding: 15px 20px; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--primary); flex-shrink: 0; display: flex; align-items: center; gap: 8px;}
   .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .msg { max-width: 85%; padding: 14px 18px; border-radius: 20px; font-size: 0.95rem; line-height: 1.6; }
@@ -82,7 +82,6 @@
   .ai-input-area { 
     padding: 12px 20px; border-top: 1px solid var(--border); display: flex; gap: 12px; 
     background: var(--bg); flex-shrink: 0; align-items: center;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom)); /* 适配底部横条 */
   }
   .ai-input { flex: 1; background: var(--panel); border: 1px solid var(--border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 1rem; transition: border-color 0.2s;}
   .ai-input:focus { border-color: var(--primary); }
@@ -112,14 +111,32 @@
   .modal-box button { width: 100%; background: var(--primary); color: white; padding: 16px; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; }
 
   /* ========================================= */
+  /* 手机端（小于768px）绝对定位修复 */
+  /* ========================================= */
+  @media (max-width: 767px) {
+    .ai-area { 
+      /* 强行绝对定位，固定在顶栏和底栏之间 */
+      position: absolute; 
+      top: 60px; /* 顶栏高度 */
+      bottom: calc(65px + env(safe-area-inset-bottom)); /* 底栏高度+安全区 */
+      left: 0; right: 0; 
+      width: 100%; height: auto; 
+      z-index: 50;
+      border-left: none;
+    }
+    .ai-input-area {
+      /* 确保输入框能看见且不被键盘遮挡 */
+      padding-bottom: 12px;
+    }
+  }
+
+  /* ========================================= */
   /* 电脑端适配 (大于768px) */
   /* ========================================= */
   @media (min-width: 768px) {
-    .bottom-nav { display: none; } /* 隐藏手机底栏 */
-    .ai-area { display: flex; width: 400px; height: auto; border-left: 1px solid var(--border); } /* 电脑端右侧固定宽度 */
-    .study-area { display: flex !important; } /* 强制显示左侧 */
-    .layout-container { padding-bottom: 0; }
-    .ai-input-area { padding-bottom: 20px; } /* 电脑端不需要适配底部横条 */
+    .bottom-nav { display: none; }
+    .ai-area { display: flex; width: 400px; height: auto; border-left: 1px solid var(--border); } 
+    .study-area { display: flex !important; } 
   }
 </style>
 </head>
@@ -180,7 +197,7 @@
 
   <!-- 右侧 AI 区 -->
   <div class="ai-area" id="ai-area">
-    <div class="ai-header" id="ai-header-title">🤖 AI 考官 (歌德 B2 标准)</div>
+    <div class="ai-header">🤖 AI 考官 (歌德 B2 标准)</div>
     <div class="chat-box" id="chatBox">
       <div class="msg ai">你好！遇到不懂的语法，或者有写好的德语作文，随时发给我，我帮你纠正并打分。</div>
     </div>
@@ -217,7 +234,6 @@
   let apiKey = localStorage.getItem("ds_key") || "";
   let chatHistory = [{ role: "system", content: "你是一位专业的德语外教，专攻歌德B2考试。请用中文交流，多提供德语例子，纠正用户的拼写和语法错误。" }];
 
-  // 弹窗控制
   function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
   function saveKey() {
     const key = document.getElementById("keyInput").value.trim();
@@ -229,13 +245,11 @@
   }
   updateApiBtn();
 
-  // 视图切换
   function startDay() {
     document.getElementById("welcome-view").style.display = "none";
     document.getElementById("task-view").classList.add("active");
   }
 
-  // 手机端核心切换逻辑（隐藏/显示 + 调整头部）
   function switchMobileTab(tab) {
     if(window.innerWidth >= 768) return; 
 
@@ -243,24 +257,20 @@
     const aiArea = document.getElementById("ai-area");
     const navStudy = document.getElementById("nav-study");
     const navAi = document.getElementById("nav-ai");
-    const topBar = document.querySelector(".top-bar");
 
     if(tab === 'study') {
       navStudy.classList.add("active");
       navAi.classList.remove("active");
       studyArea.style.display = "flex";
-      aiArea.style.display = "none";
-      topBar.style.display = "flex"; // 学习时显示大标题
+      aiArea.style.display = "none"; 
     } else {
       navAi.classList.add("active");
       navStudy.classList.remove("active");
       studyArea.style.display = "none";
-      aiArea.style.display = "flex";
-      // 切换到AI时，为了让聊天框更大，可以隐藏大标题栏（看个人喜好，这里保留，但布局更紧凑）
+      aiArea.style.display = "flex"; 
     }
   }
 
-  // 窗口尺寸改变重置状态
   window.addEventListener('resize', () => {
     const studyArea = document.getElementById("study-area");
     const aiArea = document.getElementById("ai-area");
@@ -279,7 +289,6 @@
     }
   });
 
-  // 发音
   function speakDE(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -288,7 +297,6 @@
     speechSynthesis.speak(u);
   }
 
-  // 测试题
   function checkAns(selected, btn, correct) {
     const btns = btn.parentElement.querySelectorAll('.opt-btn');
     btns.forEach(b => b.disabled = true);
@@ -306,7 +314,6 @@
     }
   }
 
-  // AI 逻辑
   function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
   async function sendMsg() {
     const input = document.getElementById("aiInput");
@@ -348,7 +355,6 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  // 初始化
   window.dispatchEvent(new Event('resize'));
 </script>
 </body>
