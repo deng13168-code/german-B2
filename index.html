@@ -442,9 +442,8 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 终极发声引擎：彻底清洗文本，保证真人发音 =================
+  // ================= 终极发声引擎：百度在线真人发音 =================
   function speakDE(text) {
-    // 深度清洗：去掉中文括号、中文释义、以及所有标点符号，只保留纯德语字母和空格
     let cleanText = text.replace(/\(.*?\)/g, '')
                         .replace(/[\u4e00-\u9fa5]/g, '')
                         .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, "")
@@ -452,14 +451,16 @@
     
     if (!cleanText) return;
     
-    // 强制调用有道真人发音
-    const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanText)}&le=de`;
+    // 优先调用百度翻译的高清真人发音接口，极速且支持所有德语特殊符号
+    const speed = currentRate === 1.0 ? 4 : 2;
+    const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(cleanText)}&spd=${speed}&source=web`;
+    
     const audio = new Audio(audioUrl);
-    audio.playbackRate = currentRate;
+    audio.playbackRate = 1.0; // 使用百度自带语速控制
     
     audio.play().catch(err => {
-      console.warn("在线真人发音失败，降级系统语音。", err);
-      // 降级方案：强开设备上最好的语音包
+      console.warn("在线真人发音失败，降级本地TTS", err);
+      // 终极降级备用方案：强行挑选设备上最高质量的语音包
       if (!("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(cleanText);
@@ -470,7 +471,6 @@
       const voices = speechSynthesis.getVoices();
       const deVoices = voices.filter(v => v.lang.startsWith('de'));
       if (deVoices.length > 0) {
-        // 优先挑选 Natural, Premium, Google, Siri 等高质量发声人声
         u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium') || v.name.includes('Anna') || v.name.includes('Siri')) || deVoices[0];
       }
       speechSynthesis.speak(u);
