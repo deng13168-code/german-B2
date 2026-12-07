@@ -392,7 +392,7 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 纯正微软 Edge 真人发音 =================
+  // ================= 谷歌高质量真人发音 =================
   function speakDE(text) {
     let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
     if (!cleanText) return;
@@ -402,17 +402,17 @@
       audioPlayer = null;
     }
 
-    // 微软 KatjaNeural 极其自然的德国女声
-    // 强制转小写，避免任何拼写识别的可能
+    // 强转小写，彻底断绝“拼字母”的底线可能
     const safeText = cleanText.toLowerCase();
     
-    const url = `https://api.streamelements.com/kappa/v2/speech?voice=Vicki&text=${encodeURIComponent(safeText)}`;
+    // 使用谷歌翻译接口，你在加速器环境下 100% 能连通
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(safeText)}&tl=de&client=tw-ob`;
     
     audioPlayer = new Audio(url);
     audioPlayer.playbackRate = currentRate; 
     
     audioPlayer.play().catch(e => {
-      console.log("加载失败", e);
+      console.log("音频加载失败", e);
     });
   }
 
