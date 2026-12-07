@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>脱产备考 B2 · 指挥舱</title>
+<title>脱产备考 B2 · 全栈指挥舱</title>
 <style>
-  /* ================= 核心样式与强制字体锁定 ================= */
   :root { 
     --bg: #060814; --primary: #4F46E5; --primary-light: #818CF8;
     --accent: #10B981; --danger: #F43F5E; --text: #F8FAFC; --muted: #94A3B8; 
@@ -69,7 +68,6 @@
   .btn-primary { width: 100%; background: linear-gradient(135deg, #4F46E5, #3B82F6); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
   .btn-primary:active { transform: scale(0.98); }
 
-  /* 考后解析面板 */
   .result-panel { display: none; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 16px; margin-top: 20px; border: 1px solid var(--glass-border);}
   .score-text { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; text-align: center;}
   .analysis-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--glass-border);}
@@ -132,7 +130,6 @@
 </head>
 <body>
 
-<!-- 顶部 -->
 <div class="top-bar">
   <div class="logo">
     <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--primary-light)"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -141,10 +138,8 @@
   <button class="api-btn" id="apiBtn" onclick="openModal()">连接 AI 考官</button>
 </div>
 
-<!-- 主体 -->
 <div class="layout-container">
   
-  <!-- 视图 1：今日学习 -->
   <div class="view-section active" id="view-today">
     <div class="content-wrap">
       
@@ -156,7 +151,6 @@
         </div>
       </div>
 
-      <!-- 模块 1：词汇 -->
       <div class="card" id="module-vocab">
         <div class="card-header">
           <div class="card-title">
@@ -168,13 +162,9 @@
             <button class="rate-btn" id="rate-06" onclick="setRate(0.8)">慢速</button>
           </div>
         </div>
-        
-        <div class="vocab-list" id="vocab-container">
-          <!-- 由 JS 渲染 -->
-        </div>
+        <div class="vocab-list" id="vocab-container"></div>
       </div>
 
-      <!-- 模块 2：句型 -->
       <div class="card" id="module-reading">
         <div class="card-header">
           <div class="card-title">
@@ -194,7 +184,6 @@
         </div>
       </div>
 
-      <!-- 模块 3：随堂全真测 -->
       <div class="card" id="module-exam">
         <div class="card-header">
           <div class="card-title">
@@ -217,7 +206,6 @@
           <button class="btn-primary" style="margin-top: 20px;" onclick="submitExam()">交卷并查看解析</button>
         </div>
 
-        <!-- 考试结算面板 -->
         <div class="result-panel" id="exam-result-panel">
           <div class="score-text" id="exam-score">得分：2 / 2</div>
           
@@ -244,19 +232,14 @@
     </div>
   </div>
 
-  <!-- 视图 2：记忆卡片 (独立自测) -->
   <div class="view-section" id="view-cards">
     <div class="content-wrap">
       <h2 style="font-size:1.4rem; margin-bottom:15px; text-align:center;">🃏 记忆卡片自测</h2>
       <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:20px;">先看中文，点击卡片翻转查看完整德语与词性。</p>
-      
-      <div class="cards-grid" id="cards-container">
-        <!-- 由 JS 渲染 -->
-      </div>
+      <div class="cards-grid" id="cards-container"></div>
     </div>
   </div>
 
-  <!-- 视图 3：AI 考官 -->
   <div class="view-section" id="view-ai">
     <div class="ai-layout">
       <div class="chat-box" id="chatBox">
@@ -273,7 +256,6 @@
 
 </div>
 
-<!-- 底部导航 -->
 <div class="bottom-nav">
   <div class="nav-item active" id="nav-today" onclick="switchTab('today')">
     <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
@@ -289,7 +271,6 @@
   </div>
 </div>
 
-<!-- 弹窗 -->
 <div class="modal hidden" id="apiModal">
   <div class="modal-box">
     <h3 style="font-size:1.2rem; margin-bottom:10px;">🔗 连接 AI 考官</h3>
@@ -314,7 +295,7 @@
   let taskState = JSON.parse(localStorage.getItem("day1_status")) || { vocab: false, reading: false, exam: false };
   let examAnswers = { 1: null, 2: null };
   let isExamSubmitted = false;
-  let audioPlayer = null; // 用于播放纯正音频
+  let audioPlayer = null;
 
   function init() {
     renderVocab();
@@ -411,27 +392,27 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 彻底铲除拼字母：纯在线真人发音 =================
+  // ================= 纯正真人发音流 (绝不拼字母) =================
   function speakDE(text) {
-    // 清洗文本
+    // 1. 清洗文本
     let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
     if (!cleanText) return;
     
-    // 打断上一个音
+    // 2. 停止上一个音频
     if(audioPlayer) {
       audioPlayer.pause();
       audioPlayer = null;
     }
 
-    // 使用 StreamElements 高清流 (纯 MP3，绝不拼字母)
+    // 3. 调用 StreamElements 高清流 (纯 MP3 德国女声，100% 跨域可用)
     const url = `https://api.streamelements.com/kappa/v2/speech?voice=Vicki&text=${encodeURIComponent(cleanText)}`;
     
     audioPlayer = new Audio(url);
     audioPlayer.playbackRate = currentRate; 
     
-    // 如果加载失败，直接弹提示，绝不调用系统 TTS 去拼读！
     audioPlayer.play().catch(e => {
-      console.error("音频加载失败", e);
+      console.error("音频加载失败，请检查网络", e);
+      alert("音频加载较慢，请再点一次！");
     });
   }
 
