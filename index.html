@@ -15,36 +15,25 @@
   html, body { height: 100dvh; overflow: hidden; background-color: var(--bg); color: var(--text); }
   body::before { content: ''; position: absolute; top: -20%; left: -10%; width: 120%; height: 120%; background: radial-gradient(circle at 20% 30%, rgba(79, 70, 229, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 40%); z-index: -1; pointer-events: none; }
   body { display: flex; flex-direction: column; }
-
   svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* 顶部栏 */
   .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(6, 8, 20, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); z-index: 100; flex-shrink: 0;}
   .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; color: white;}
   .api-btn { background: var(--glass-bg); color: var(--muted); border: 1px solid var(--glass-border); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;}
   .api-btn.ok { color: var(--accent); border-color: var(--accent); background: rgba(16, 185, 129, 0.1);}
-
-  /* 主布局 */
   .layout-container { flex: 1; display: flex; position: relative; overflow: hidden; }
   .view-section { flex: 1; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 20px 100px 20px; display: none; }
   .view-section.active { display: block; animation: fadeIn 0.3s ease; }
   .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-
-  /* 通用卡片 */
   .card { background: var(--glass-bg); backdrop-filter: blur(16px); border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #E2E8F0;}
-
   .custom-checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
   .custom-checkbox.checked { background: var(--accent); border-color: var(--accent); color: white;}
   .custom-checkbox.checked svg { width: 14px; height: 14px; stroke-width: 3;}
-
   .rate-toggle { display: flex; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 4px; border: 1px solid var(--glass-border);}
   .rate-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;}
   .rate-btn.active { background: var(--primary); color: white; }
-
-  /* 词汇列表 */
   .vocab-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--glass-border); }
   .vocab-item:last-child { border-bottom: none; }
   .vocab-main { display: flex; flex-direction: column; gap: 4px; }
@@ -54,28 +43,20 @@
   .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
   .icon-btn:hover { background: rgba(255,255,255,0.1); }
   .icon-btn:active { transform: scale(0.92); }
-
-  /* 句型模块 */
   .sentence-box { background: rgba(0,0,0,0.2); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--primary);}
   .sentence-de { font-size: 1.05rem; font-weight: 600; color: #E2E8F0; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;}
   .sentence-zh { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
   .sentence-tip { font-size: 0.8rem; color: var(--primary-light); background: rgba(79, 70, 229, 0.1); padding: 10px 12px; border-radius: 8px; line-height: 1.5;}
-
-  /* 独立考试模块 */
   .exam-opt { width: 100%; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02); color: var(--text); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-bottom: 10px; transition: 0.2s; display: flex; align-items: center;}
   .exam-opt.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.1);}
-  
   .btn-primary { width: 100%; background: linear-gradient(135deg, #4F46E5, #3B82F6); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
   .btn-primary:active { transform: scale(0.98); }
-
   .result-panel { display: none; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 16px; margin-top: 20px; border: 1px solid var(--glass-border);}
   .score-text { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; text-align: center;}
   .analysis-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--glass-border);}
   .analysis-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
   .ans-correct { color: var(--accent); font-weight: bold;}
   .ans-wrong { color: var(--danger); font-weight: bold;}
-
-  /* 记忆卡片独立界面 */
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
   .flip-card { perspective: 1000px; height: 180px; cursor: pointer; }
   .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
@@ -88,8 +69,6 @@
   .flip-back .full-word { font-size: 1.2rem; font-weight: bold; margin-bottom: 4px; color: white;}
   .flip-back .pl { font-size: 0.85rem; opacity: 0.9; margin-bottom: 10px;}
   .flip-back .ex { font-size: 0.85rem; line-height: 1.4; color: #E2E8F0; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; margin-top: auto;}
-
-  /* AI 界面 */
   .ai-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: 80px;}
   .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px;}
   .msg { max-width: 85%; padding: 14px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
@@ -98,25 +77,20 @@
   .ai-input-area { display: flex; gap: 10px; }
   .ai-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 0.95rem;}
   .ai-input:focus { border-color: var(--primary); }
-
-  /* 底部导航与弹窗 */
   .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.85); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
   .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: 0.2s;}
   .nav-item.active { color: var(--primary-light); background: rgba(79, 70, 229, 0.15);}
   .nav-icon svg { width: 22px; height: 22px; margin-bottom: 2px;}
-
   .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 20px;}
   .modal.hidden { display: none; }
   .modal-box { background: #111424; padding: 30px; border-radius: 24px; width: 100%; max-width: 360px; text-align: center; border: 1px solid var(--glass-border);}
   .modal-box input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: white; margin: 20px 0; outline: none;}
-
   @media (max-width: 767px) {
     .bottom-nav { display: flex; } 
     .view-section { padding-bottom: 120px; }
     .ai-input-area { position: fixed; bottom: 100px; left: 20px; right: 20px; background: rgba(10,12,26,0.9); padding: 10px; border-radius: 30px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
     .chat-box { padding-bottom: 90px; }
   }
-
   @media (min-width: 768px) {
     .bottom-nav { display: none; } 
     .layout-container { display: grid; grid-template-columns: 1fr 400px; gap: 20px;}
@@ -391,56 +365,74 @@
     document.getElementById('exam-result-panel').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ================= 终极发声引擎：双管齐下 =================
+  // ================= 语音引擎（vivo + GitHub Pages 适配版） =================
   let ttsPlayer = null;
+  let germanVoice = null;
 
-  function speakDE(text) {
-    let cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
-    if (!cleanText) return;
-    
-    // 强行打断之前的播放
-    if(ttsPlayer) {
-      ttsPlayer.pause();
+  // 移动端语音列表是异步加载的，必须监听 voiceschanged 后缓存德语语音
+  function initGermanVoice() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+    const deVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+    if (deVoices.length > 0) {
+      germanVoice = deVoices.find(v => /Google|Natural|Siri/i.test(v.name)) || deVoices[0];
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    initGermanVoice();
+    window.speechSynthesis.onvoiceschanged = initGermanVoice;
+  }
+
+  // 彻底停止：清定时器 + 停百度音频 + 取消系统语音
+  function stopAllSpeech() {
+    if (ttsPlayer) {
+      try { ttsPlayer.pause(); ttsPlayer.currentTime = 0; } catch(e) {}
       ttsPlayer = null;
     }
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+      try { window.speechSynthesis.cancel(); } catch(e) {}
     }
+  }
 
-    // 强行小写防止拼字母
-    const safeText = cleanText.toLowerCase();
+  // 系统德语语音（主链路，确保必定有声）
+  function systemSpeak(text) {
+    if (!('speechSynthesis' in window)) return;
+    if (!germanVoice) initGermanVoice();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    u.rate = currentRate;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    if (germanVoice) u.voice = germanVoice;
+    window.speechSynthesis.speak(u);
+  }
 
-    // 引擎一：先用系统原生语音立刻发音，确保 0 延迟绝对有声音，拒绝静音！
-    if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(safeText + " . ");
-      u.lang = "de-DE";
-      u.rate = currentRate;
-      u.pitch = 1.0;
-      
-      const voices = window.speechSynthesis.getVoices();
-      const deVoices = voices.filter(v => v.lang.toLowerCase().includes('de'));
-      if (deVoices.length > 0) {
-        u.voice = deVoices.find(v => v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Siri')) || deVoices[0];
-      }
-      
-      window.speechSynthesis.speak(u);
-    }
+  function speakDE(text) {
+    // 只去中文，不动德语大小写（名词必须大写）
+    const cleanText = text.replace(/[\u4e00-\u9fa5]/g, '').trim();
+    if (!cleanText) return;
 
-    // 引擎二：同时后台悄悄加载百度真人，如果加载好了，立刻顶上真人发音！
+    stopAllSpeech();
+
+    // 1) 系统语音立即开始：GitHub Pages 上"必有声"，不依赖百度接口
+    systemSpeak(cleanText);
+
+    // 2) 后台尝试百度真人 TTS；成功则接管；失败则让系统语音继续播完
     const speed = currentRate === 1.0 ? 4 : 2;
-    const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(safeText)}&spd=${speed}&source=web`;
-    
-    ttsPlayer = new Audio(audioUrl);
-    ttsPlayer.playbackRate = 1.0; 
-    
-    ttsPlayer.play().then(() => {
-      // 如果百度发音成功，立刻掐断系统的机械音，无缝切换真人
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+    const audioUrl = `https://fanyi.baidu.com/gettts?lan=de&text=${encodeURIComponent(cleanText)}&spd=${speed}&source=web`;
+    const audio = new Audio(audioUrl);
+    audio.preload = 'auto';
+    ttsPlayer = audio;
+
+    audio.play().then(() => {
+      if (ttsPlayer === audio) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       }
-    }).catch(e => {
-      // 如果百度加载失败，系统原音会继续播完，保证绝对不哑巴
-      console.log("真人音频加载失败，维持系统原音", e);
+    }).catch(() => {
+      // GitHub Pages 上百度可能被 Referer/UA 拦，静默即可，系统语音已在播
+      if (ttsPlayer === audio) ttsPlayer = null;
     });
   }
 
