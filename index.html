@@ -17,49 +17,59 @@
   body::before { content: ''; position: absolute; top: -20%; left: -10%; width: 120%; height: 120%; background: radial-gradient(circle at 20% 30%, rgba(79, 70, 229, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 40%); z-index: -1; pointer-events: none; }
   body { display: flex; flex-direction: column; }
   svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
   .top-bar { height: 60px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(6, 8, 20, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); z-index: 100; flex-shrink: 0;}
   .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; color: white;}
   .api-btn { background: var(--glass-bg); color: var(--muted); border: 1px solid var(--glass-border); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;}
   .api-btn.ok { color: var(--accent); border-color: var(--accent); background: rgba(16, 185, 129, 0.1);}
+  
   .layout-container { flex: 1; display: flex; position: relative; overflow: hidden; }
-  .view-section { flex: 1; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 20px 100px 20px; display: none; }
+  .view-section { flex: 1; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 20px 120px 20px; display: none; }
   .view-section.active { display: block; animation: fadeIn 0.3s ease; }
   .content-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  
   .card { background: var(--glass-bg); backdrop-filter: blur(16px); border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #E2E8F0;}
+  
   .custom-checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--muted); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
   .custom-checkbox.checked { background: var(--accent); border-color: var(--accent); color: white;}
   .custom-checkbox.checked svg { width: 14px; height: 14px; stroke-width: 3;}
+  
   .rate-toggle { display: flex; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 4px; border: 1px solid var(--glass-border);}
   .rate-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;}
   .rate-btn.active { background: var(--primary); color: white; }
+  
   .vocab-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--glass-border); }
   .vocab-item:last-child { border-bottom: none; }
   .vocab-main { display: flex; flex-direction: column; gap: 4px; }
   .vocab-word { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: white;}
   .vocab-word span.art { font-size: 0.8rem; color: var(--primary-light); background: rgba(129, 140, 248, 0.1); padding: 2px 6px; border-radius: 4px; font-weight: normal;}
   .vocab-meaning { font-size: 0.85rem; color: var(--muted); }
+  
   .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
-  .icon-btn:hover { background: rgba(255,255,255,0.1); }
   .icon-btn:active { transform: scale(0.92); }
+  
   .sentence-box { background: rgba(0,0,0,0.2); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--primary);}
   .sentence-de { font-size: 1.05rem; font-weight: 600; color: #E2E8F0; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;}
   .sentence-zh { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
   .sentence-tip { font-size: 0.8rem; color: var(--primary-light); background: rgba(79, 70, 229, 0.1); padding: 10px 12px; border-radius: 8px; line-height: 1.5;}
+  
   .exam-opt { width: 100%; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02); color: var(--text); font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-bottom: 10px; transition: 0.2s; display: flex; align-items: center;}
   .exam-opt.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.1);}
+  
   .btn-primary { width: 100%; background: linear-gradient(135deg, #4F46E5, #3B82F6); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
   .btn-primary:active { transform: scale(0.98); }
+  
   .result-panel { display: none; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 16px; margin-top: 20px; border: 1px solid var(--glass-border);}
   .score-text { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 15px; text-align: center;}
   .analysis-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--glass-border);}
-  .analysis-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
   .ans-correct { color: var(--accent); font-weight: bold;}
   .ans-wrong { color: var(--danger); font-weight: bold;}
+  
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
-  .flip-card { perspective: 1000px; height: 200px; cursor: pointer; }
+  .flip-card { perspective: 1000px; height: 180px; cursor: pointer; }
   .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
   .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
   .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
@@ -70,39 +80,37 @@
   .flip-back .full-word { font-size: 1.15rem; font-weight: bold; margin-bottom: 4px; color: white;}
   .flip-back .pl { font-size: 0.8rem; opacity: 0.9; margin-bottom: 6px;}
   .flip-back .ex { font-size: 0.8rem; line-height: 1.4; color: #E2E8F0; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; margin-top: auto;}
+  
   .srs-grade { display: flex; gap: 4px; margin-top: 8px; width: 100%; }
   .srs-grade button { flex: 1; padding: 8px 2px; border-radius: 8px; border: none; font-size: 0.65rem; font-weight: 700; cursor: pointer; color: white; }
   .srs-grade .again { background: #ef4444; }
   .srs-grade .hard { background: #f59e0b; }
   .srs-grade .good { background: #10b981; }
   .srs-grade .easy { background: #3b82f6; }
+  
   .ai-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: 80px;}
   .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px;}
-  .msg { max-width: 85%; padding: 14px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
+  .msg { max-width: 85%; padding: 14px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; word-break: break-all; }
   .msg.ai { background: var(--glass-bg); border: 1px solid var(--glass-border); align-self: flex-start; border-bottom-left-radius: 4px; }
   .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
   .ai-input-area { display: flex; gap: 10px; }
   .ai-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; padding: 14px 18px; border-radius: 24px; outline: none; font-size: 0.95rem;}
   .ai-input:focus { border-color: var(--primary); }
-  .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+  
+  .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; height: 64px; background: rgba(10, 12, 26, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 32px; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding-bottom: env(safe-area-inset-bottom);}
   .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; cursor: pointer; padding: 8px 16px; border-radius: 20px; transition: 0.2s;}
   .nav-item.active { color: var(--primary-light); background: rgba(79, 70, 229, 0.15);}
   .nav-icon svg { width: 22px; height: 22px; margin-bottom: 2px;}
+  
   .modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 20px;}
   .modal.hidden { display: none; }
   .modal-box { background: #111424; padding: 30px; border-radius: 24px; width: 100%; max-width: 360px; text-align: center; border: 1px solid var(--glass-border);}
   .modal-box input { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: white; margin: 20px 0; outline: none;}
+
   @media (max-width: 767px) {
-    .bottom-nav { display: flex; } .view-section { padding-bottom: 120px; }
+    .view-section { padding-bottom: 140px; }
     .ai-input-area { position: fixed; bottom: 100px; left: 20px; right: 20px; background: rgba(10,12,26,0.9); padding: 10px; border-radius: 30px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
     .chat-box { padding-bottom: 90px; }
-  }
-  @media (min-width: 768px) {
-    .bottom-nav { display: none; } .layout-container { display: grid; grid-template-columns: 1fr 400px; gap: 20px;}
-    .view-section { display: none; } #view-today { display: block !important; padding-bottom: 20px; }
-    #view-ai { display: flex !important; border-left: 1px solid var(--glass-border); padding-bottom: 20px; }
-    #view-cards { display: none !important; }
-    .ai-input-area { position: relative; bottom: 0; left: 0; right: 0; background: transparent; padding: 0; border: none; backdrop-filter: none;}
   }
 </style>
 </head>
@@ -122,10 +130,8 @@
       <div class="card" style="background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(59,130,246,0.1)); border-color: rgba(79,70,229,0.3);">
         <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Day 1: Hallo, ich bin...</h2>
         <p style="color: var(--primary-light); font-size: 0.85rem;">Menschen A1 - Lektion 1</p>
-        <div style="margin-top: 15px; font-size: 0.9rem; color: var(--muted);">
-          今日目标：掌握基础词汇与句型。记忆卡片已启用 FSRS 间隔调度，请按评分复习。
-        </div>
       </div>
+
       <div class="card" id="module-vocab">
         <div class="card-header">
           <div class="card-title">
@@ -139,6 +145,7 @@
         </div>
         <div class="vocab-list" id="vocab-container"></div>
       </div>
+
       <div class="card" id="module-reading">
         <div class="card-header">
           <div class="card-title">
@@ -147,44 +154,12 @@
           </div>
         </div>
         <div class="sentence-box">
-          <div class="sentence-de">Wie heißen Sie? <button class="icon-btn" onclick="speakDE('Wie heißen Sie?')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button></div>
+          <div class="sentence-de">Wie heißen Sie? <button class="icon-btn" onclick="speakDE('Wie heißen Sie?')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button></div>
           <div class="sentence-zh">您叫什么名字？</div>
-          <div class="sentence-tip">💡 尊称用法：Sie 对应动词 heißen 的复数变位。</div>
         </div>
         <div class="sentence-box">
-          <div class="sentence-de">Ich komme aus China. <button class="icon-btn" onclick="speakDE('Ich komme aus China.')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button></div>
+          <div class="sentence-de">Ich komme aus China. <button class="icon-btn" onclick="speakDE('Ich komme aus China.')"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button></div>
           <div class="sentence-zh">我来自中国。</div>
-          <div class="sentence-tip">💡 考点：介词 aus 后面必须接第三格 (Dativ)。</div>
-        </div>
-      </div>
-      <div class="card" id="module-exam">
-        <div class="card-header">
-          <div class="card-title">
-            <div class="custom-checkbox" id="chk-exam" onclick="toggleTask('exam')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-            全真随堂测 (防剧透)
-          </div>
-        </div>
-        <div id="exam-quiz-area">
-          <div class="q-text" style="margin-bottom:15px; font-weight:bold;">1. 根据课文，___ heißt du?</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'A')">A. Wo</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'B')">B. Wie</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'C')">C. Was</div>
-          <div class="q-text" style="margin: 20px 0 15px 0; font-weight:bold;">2. Ich wohne ___ Berlin.</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'A', 2)">A. aus</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'B', 2)">B. in</div>
-          <div class="exam-opt" onclick="selectExamOpt(this, 'C', 2)">C. bei</div>
-          <button class="btn-primary" style="margin-top: 20px;" onclick="submitExam()">交卷并查看解析</button>
-        </div>
-        <div class="result-panel" id="exam-result-panel">
-          <div class="score-text" id="exam-score">得分：2 / 2</div>
-          <div class="analysis-item">
-            <div style="font-weight:bold; margin-bottom:8px;">第1题：Wie heißt du?</div>
-            <div style="font-size:0.9rem;">你的选择：<span id="u-ans-1" class="ans-correct">B (Wie)</span></div>
-          </div>
-          <div class="analysis-item">
-            <div style="font-weight:bold; margin-bottom:8px;">第2题：Ich wohne in Berlin.</div>
-            <div style="font-size:0.9rem;">你的选择：<span id="u-ans-2" class="ans-correct">B (in)</span></div>
-          </div>
         </div>
       </div>
     </div>
@@ -192,8 +167,7 @@
 
   <div class="view-section" id="view-cards">
     <div class="content-wrap">
-      <h2 style="font-size:1.4rem; margin-bottom:15px; text-align:center;">🃏 记忆卡片 · FSRS 调度</h2>
-      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:20px;">翻转后根据回忆难度评分，FSRS 会自动安排下次出现时间。</p>
+      <h2 style="font-size:1.4rem; margin-bottom:15px; text-align:center;">🃏 记忆卡片</h2>
       <div class="cards-grid" id="cards-container"></div>
     </div>
   </div>
@@ -201,7 +175,7 @@
   <div class="view-section" id="view-ai">
     <div class="ai-layout">
       <div class="chat-box" id="chatBox">
-        <div class="msg ai">你好！我是你的 AI 考官。语音已切换为端侧 Piper 人声，首次发音需下载模型，请耐心等待一次。</div>
+        <div class="msg ai">你好！我是你的 AI 考官。这里会直接显示服务器返回的真实报错。</div>
       </div>
       <div class="ai-input-area">
         <input type="text" class="ai-input" id="aiInput" placeholder="输入德语/中文..." onkeypress="handleEnter(event)">
@@ -222,16 +196,17 @@
 <div class="modal hidden" id="apiModal">
   <div class="modal-box">
     <h3 style="font-size:1.2rem; margin-bottom:10px;">🔗 连接 AI 考官</h3>
-    <p style="color:var(--muted); font-size:0.85rem;">填入 DeepSeek API Key。</p>
     <input type="password" id="keyInput" placeholder="sk-...">
     <button class="btn-primary" onclick="saveKey()">保存并连接</button>
   </div>
 </div>
 
-<script type="module">
-  import { get, set, createStore } from 'https://cdn.jsdelivr.net/npm/idb-keyval@6/+esm';
-  import { fsrs, createEmptyCard, Rating } from 'https://esm.sh/ts-fsrs';
+<!-- 调试工具提前加载 -->
+<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+<script>eruda.init();</script>
 
+<script>
+  // ================= 核心数据与变量 =================
   const vocabData = [
     { art: 'der', word: 'Name', pl: 'die Namen', zh: '名字', ex: 'Mein Name ist Lisa.' },
     { art: '动词', word: 'kommen', pl: '', zh: '来，来自', ex: 'Ich komme aus China.' },
@@ -241,50 +216,42 @@
     { art: '动词', word: 'heißen', pl: '', zh: '名叫', ex: 'Wie heißen Sie?' }
   ];
 
-  const srsStore = createStore('b2-srs', 'cards');
-  const appStore = createStore('b2-app', 'kv');
-
-  const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: true });
-  const ratingMap = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy };
-
-  let apiKey = '';
+  let apiKey = localStorage.getItem("ds_key") || "";
   let currentRate = 1.0;
-  let taskState = { vocab: false, reading: false, exam: false };
-  let examAnswers = { 1: null, 2: null };
-  let isExamSubmitted = false;
-  let srsCards = {};
+  let taskState = JSON.parse(localStorage.getItem("day1_status")) || { vocab: false, reading: false, exam: false };
+  let srsCards = {}; 
+  let scheduler = null;
+  let Rating = null;
 
-  async function init() {
+  // 先渲染页面基础结构（不依赖任何外部库）
+  renderVocab();
+  renderCards();
+  updateCheckboxes();
+  updateApiBtn();
+
+  // ================= 异步加载高级功能（即使失败也不影响页面显示） =================
+  async function loadAdvancedFeatures() {
     try {
-      apiKey = (await get('ds_key', appStore)) || '';
-      taskState = (await get('day1_status', appStore)) || { vocab: false, reading: false, exam: false };
-      srsCards = (await get('srs_cards', srsStore)) || {};
-    } catch (e) { console.warn('IndexedDB 读取失败', e); }
-
-    vocabData.forEach(v => {
-      const key = v.word;
-      if (!srsCards[key]) {
-        srsCards[key] = createEmptyCard();
-      }
-    });
-    await persistSrs();
-
-    renderVocab();
-    renderCards();
-    updateCheckboxes();
-    updateApiBtn();
-    window.addEventListener('resize', handleResize);
-    handleResize();
-
-    preloadTTS().catch(() => {});
+      // 动态加载 FSRS 记忆算法
+      const fsrsModule = await import('https://esm.sh/ts-fsrs');
+      scheduler = fsrsModule.fsrs({ request_retention: 0.9, enable_fuzz: true });
+      Rating = fsrsModule.Rating;
+      // 简单的本地缓存恢复
+      const savedSrs = localStorage.getItem("b2_srs");
+      if (savedSrs) srsCards = JSON.parse(savedSrs);
+      vocabData.forEach(v => {
+        if (!srsCards[v.word]) srsCards[v.word] = fsrsModule.createEmptyCard();
+      });
+      updateCardHints();
+    } catch(e) {
+      console.warn("FSRS 加载失败，暂时使用基础模式", e);
+    }
   }
+  loadAdvancedFeatures();
 
-  async function persistSrs() {
-    try { await set('srs_cards', srsCards, srsStore); } catch (e) { console.warn(e); }
-  }
-
+  // ================= 渲染 =================
   function renderVocab() {
-    const container = document.getElementById('vocab-container');
+    const container = document.getElementById("vocab-container");
     container.innerHTML = vocabData.map(v => `
       <div class="vocab-item">
         <div class="vocab-main">
@@ -292,103 +259,90 @@
           <div class="vocab-meaning">${v.zh} ${v.pl ? '| 复数: '+v.pl : ''}</div>
         </div>
         <button class="icon-btn" onclick="speakDE('${v.art !== '动词' ? v.art+' ' : ''}${v.word}')">
-          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
         </button>
       </div>
     `).join('');
   }
 
   function renderCards() {
-    const container = document.getElementById('cards-container');
-    container.innerHTML = vocabData.map(v => {
-      const card = srsCards[v.word];
-      const dueStr = card.due ? new Date(card.due).toLocaleDateString('de-DE') : '新卡片';
-      return `
+    const container = document.getElementById("cards-container");
+    container.innerHTML = vocabData.map(v => `
       <div class="flip-card" data-word="${v.word}" onclick="this.classList.toggle('flipped')">
         <div class="flip-inner">
           <div class="flip-front">
             <div class="zh">${v.zh}</div>
-            <div class="hint">点击翻转 · ${dueStr}</div>
+            <div class="hint" id="hint-${v.word}">点击翻转</div>
           </div>
           <div class="flip-back">
             <div class="full-word"><span style="font-size:0.8rem; opacity:0.8;">${v.art}</span> ${v.word}</div>
             <div class="pl">${v.pl ? '复数: '+v.pl : ''}</div>
             <div class="ex">"${v.ex}"</div>
             <div class="srs-grade">
-              <button class="again" onclick="event.stopPropagation(); gradeCard('${v.word}','again')">忘记</button>
-              <button class="hard" onclick="event.stopPropagation(); gradeCard('${v.word}','hard')">模糊</button>
-              <button class="good" onclick="event.stopPropagation(); gradeCard('${v.word}','good')">记得</button>
-              <button class="easy" onclick="event.stopPropagation(); gradeCard('${v.word}','easy')">轻松</button>
+              <button class="again" onclick="event.stopPropagation(); gradeCard('${v.word}','Again')">忘记</button>
+              <button class="hard" onclick="event.stopPropagation(); gradeCard('${v.word}','Hard')">模糊</button>
+              <button class="good" onclick="event.stopPropagation(); gradeCard('${v.word}','Good')">记得</button>
+              <button class="easy" onclick="event.stopPropagation(); gradeCard('${v.word}','Easy')">轻松</button>
             </div>
           </div>
         </div>
-      </div>`;
-    }).join('');
+      </div>
+    `).join('');
   }
 
-  async function gradeCard(word, ratingKey) {
-    const card = srsCards[word];
-    if (!card) return;
-    const rating = ratingMap[ratingKey];
-    const scheduling = scheduler.repeat(card, new Date());
-    srsCards[word] = scheduling[rating].card;
-    await persistSrs();
-    const el = document.querySelector(`.flip-card[data-word="${word}"]`);
-    if (el) {
-      el.classList.remove('flipped');
-      const hint = el.querySelector('.hint');
-      if (hint) {
-        const next = new Date(srsCards[word].due).toLocaleDateString('de-DE');
-        hint.textContent = `下次: ${next}`;
+  function updateCardHints() {
+    vocabData.forEach(v => {
+      const hint = document.getElementById(`hint-${v.word}`);
+      if (hint && srsCards[v.word] && srsCards[v.word].due) {
+        hint.textContent = '下次: ' + new Date(srsCards[v.word].due).toLocaleDateString();
       }
-    }
+    });
+  }
+
+  function gradeCard(word, ratingStr) {
+    if (!scheduler || !Rating) return;
+    const card = srsCards[word];
+    const scheduling = scheduler.repeat(card, new Date());
+    srsCards[word] = scheduling[Rating[ratingStr]].card;
+    localStorage.setItem("b2_srs", JSON.stringify(srsCards));
+    
+    const el = document.querySelector(`.flip-card[data-word="${word}"]`);
+    if (el) el.classList.remove('flipped');
+    updateCardHints();
   }
   window.gradeCard = gradeCard;
 
+  // ================= 语音引擎 =================
   let ttsClient = null;
-  let ttsReady = false;
-  let ttsLoading = null;
-
   async function preloadTTS() {
-    if (ttsLoading) return ttsLoading;
-    ttsLoading = (async () => {
-      try {
-        const { SherpaOnnxWasmTTSClient } = await import('https://cdn.jsdelivr.net/npm/js-tts-wrapper@latest/browser/+esm');
-        const base = 'https://cdn.jsdelivr.net/gh/willwade/js-tts-wrapper-assets@main/sherpaonnx/tts/vocoder-models';
-        ttsClient = new SherpaOnnxWasmTTSClient({
-          wasmPath: `${base}/sherpa-onnx-tts.js`,
-          mergedModelsUrl: 'https://cdn.jsdelivr.net/gh/willwade/js-tts-wrapper-assets@main/sherpaonnx/models/merged_models.json'
-        });
-        await ttsClient.initializeWasm?.() || await ttsClient.init?.() || null;
-        try {
-          const voices = await ttsClient.getVoices();
-          const de = voices.find(v => (v.lang || v.language || '').toLowerCase().includes('de'));
-          if (de && ttsClient.setVoice) ttsClient.setVoice(de.id);
-        } catch (e) {}
-        ttsReady = true;
-      } catch (e) {
-        console.warn('TTS 预加载失败', e);
-        ttsReady = false;
-      }
-    })();
-    return ttsLoading;
+    if (ttsClient) return;
+    try {
+      const { SherpaOnnxWasmTTSClient } = await import('https://cdn.jsdelivr.net/npm/js-tts-wrapper@latest/browser/+esm');
+      const base = 'https://cdn.jsdelivr.net/gh/willwade/js-tts-wrapper-assets@main/sherpaonnx/tts/vocoder-models';
+      ttsClient = new SherpaOnnxWasmTTSClient({
+        wasmPath: `${base}/sherpa-onnx-tts.js`,
+        mergedModelsUrl: 'https://cdn.jsdelivr.net/gh/willwade/js-tts-wrapper-assets@main/sherpaonnx/models/merged_models.json'
+      });
+      await ttsClient.initializeWasm?.() || await ttsClient.init?.() || null;
+    } catch(e) { console.warn("TTS 加载失败"); }
   }
+  preloadTTS();
 
   async function speakDE(text) {
     const clean = text.replace(/[\u4e00-\u9fa5]/g, '').replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, '').trim();
     if (!clean) return;
-    try {
-      if (!ttsReady) await preloadTTS();
-      if (ttsReady && ttsClient) {
+    
+    if (ttsClient) {
+      try {
         await ttsClient.speak(clean, { language: 'de', rate: currentRate });
         return;
-      }
-    } catch (e) {}
+      } catch(e) {}
+    }
+    
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'de-DE';
-      u.rate = currentRate;
+      u.lang = 'de-DE'; u.rate = currentRate;
       window.speechSynthesis.speak(u);
     }
   }
@@ -402,9 +356,10 @@
   }
   window.setRate = setRate;
 
+  // ================= 界面交互与 AI 对话 =================
   function toggleTask(id) {
     taskState[id] = !taskState[id];
-    set('day1_status', taskState, appStore).catch(() => {});
+    localStorage.setItem("day1_status", JSON.stringify(taskState));
     updateCheckboxes();
   }
   window.toggleTask = toggleTask;
@@ -416,70 +371,63 @@
     });
   }
 
-  function selectExamOpt(btn, opt, qNum) {
-    if (isExamSubmitted) return;
-    btn.parentElement.querySelectorAll('.exam-opt').forEach(o => o.classList.remove('selected'));
-    btn.classList.add('selected');
-    examAnswers[qNum || 1] = opt;
-  }
-  window.selectExamOpt = selectExamOpt;
-
-  function submitExam() {
-    if (isExamSubmitted) return;
-    if (!examAnswers[1] || !examAnswers[2]) { alert('请先完成两道题'); return; }
-    isExamSubmitted = true;
-    taskState.exam = true; set('day1_status', taskState, appStore).catch(() => {}); updateCheckboxes();
-    const score = (examAnswers[1] === 'B' ? 1 : 0) + (examAnswers[2] === 'B' ? 1 : 0);
-    document.getElementById('exam-score').innerText = `得分：${score} / 2`;
-    const u1 = document.getElementById('u-ans-1');
-    u1.innerText = `${examAnswers[1]} (${examAnswers[1] === 'B' ? 'Wie' : '错误'})`;
-    u1.className = examAnswers[1] === 'B' ? 'ans-correct' : 'ans-wrong';
-    const u2 = document.getElementById('u-ans-2');
-    u2.innerText = `${examAnswers[2]} (${examAnswers[2] === 'B' ? 'in' : '错误'})`;
-    u2.className = examAnswers[2] === 'B' ? 'ans-correct' : 'ans-wrong';
-    document.getElementById('exam-result-panel').style.display = 'block';
-  }
-  window.submitExam = submitExam;
-
   let chatHistory = [{ role: 'system', content: '你是一位严苛的歌德 B2 考官。' }];
-  function handleEnter(e) { if (e.key === 'Enter') sendMsg(); }
+  
+  function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
   window.handleEnter = handleEnter;
 
   async function sendMsg() {
-    const input = document.getElementById('aiInput');
+    const input = document.getElementById('aiInput'); 
     const text = input.value.trim();
-    if (!text) return;
-    if (!apiKey) { openModal(); return; }
-    appendMsg(text, 'user'); input.value = ''; chatHistory.push({ role: 'user', content: text });
-    const lid = 'loading-' + Date.now(); appendMsg('思考中...', 'ai', lid);
+    if(!text) return; 
+    if(!apiKey) { openModal(); return; }
+    
+    appendMsg(text, "user"); 
+    input.value = ""; 
+    chatHistory.push({ role: "user", content: text });
+    
+    const lid = "loading-" + Date.now(); 
+    appendMsg("考官思考中...", "ai", lid);
+    
     try {
-      const res = await fetch('https://api.deepseek.com/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model: 'deepseek-chat', messages: chatHistory })
+      const res = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST", 
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+        body: JSON.stringify({ model: "deepseek-chat", messages: chatHistory })
       });
-      const data = await res.json();
-      document.getElementById(lid).remove();
-      if (data.choices?.[0]) {
-        const reply = data.choices[0].message.content;
-        appendMsg(reply, 'ai'); chatHistory.push({ role: 'assistant', content: reply });
-      } else {
-        appendMsg('接口返回异常: ' + JSON.stringify(data), 'ai');
+      
+      document.getElementById(lid)?.remove();
+
+      // 这里把真实报错扒出来！
+      if (!res.ok) {
+        const errText = await res.text();
+        appendMsg(`【接口报错 ${res.status}】: ${errText}`, "ai");
+        return;
       }
-    } catch (e) {
-      document.getElementById(lid).remove();
-      appendMsg('网络错误: ' + e.message, 'ai');
+
+      const data = await res.json(); 
+      if(data.choices && data.choices[0]) {
+        const reply = data.choices[0].message.content; 
+        appendMsg(reply, "ai"); 
+        chatHistory.push({ role: "assistant", content: reply });
+      } else {
+        appendMsg("接口返回异常(无choices): " + JSON.stringify(data), "ai");
+      }
+    } catch (e) { 
+      document.getElementById(lid)?.remove(); 
+      appendMsg("网络错误: " + e.message, "ai"); 
     }
   }
   window.sendMsg = sendMsg;
 
-  function appendMsg(text, sender, id = '') {
-    const box = document.getElementById('chatBox');
-    const div = document.createElement('div');
+  function appendMsg(text, sender, id="") {
+    const box = document.getElementById("chatBox"); 
+    const div = document.createElement("div"); 
     div.className = `msg ${sender}`;
-    if (id) div.id = id;
-    div.innerHTML = text.replace(/\n/g, '<br>');
-    box.appendChild(div); box.scrollTop = box.scrollHeight;
+    if(id) div.id = id; 
+    div.innerHTML = text.replace(/\n/g, "<br>"); 
+    box.appendChild(div); 
+    box.scrollTop = box.scrollHeight;
   }
 
   function switchTab(tab) {
@@ -490,24 +438,20 @@
   }
   window.switchTab = switchTab;
 
-  function handleResize() {
-    const nav = document.querySelector('.bottom-nav');
-    if (window.innerWidth >= 768) {
-      nav.style.display = 'none';
-      document.getElementById('view-today').style.display = 'block';
-      document.getElementById('view-ai').style.display = 'flex';
-    } else {
-      nav.style.display = 'flex';
-      if (document.getElementById('view-ai').classList.contains('active')) {
-        document.getElementById('view-today').style.display = 'none';
-      }
-    }
-  }
-
-  function openModal() { document.getElementById('apiModal').classList.remove('hidden'); }
+  function openModal() { document.getElementById("apiModal").classList.remove("hidden"); }
   window.openModal = openModal;
 
-  async function saveKey() {
-    const key = document.getElementById('keyInput').value.trim();
-    if (key) {
-      apiKey = k
+  function saveKey() { 
+    const key = document.getElementById("keyInput").value.trim(); 
+    if(key) { apiKey = key; localStorage.setItem("ds_key", key); document.getElementById("apiModal").classList.add("hidden"); updateApiBtn(); } 
+  }
+  window.saveKey = saveKey;
+
+  function updateApiBtn() { 
+    const btn = document.getElementById("apiBtn"); 
+    if(apiKey) { btn.textContent = "考官已连接 🟢"; btn.classList.add("ok"); } 
+    else { btn.textContent = "连接 AI 考官"; btn.classList.remove("ok"); }
+  }
+</script>
+</body>
+</html>
